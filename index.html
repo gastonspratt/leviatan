@@ -1,7 +1,19 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#020405">
+<meta charset="utf-8">
+<!-- Fix: always open the home page at the top, not at a restored mid-page scroll position. -->
+<script>
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const resetHomeScroll = () => {
+    if (!location.hash || location.hash === '#inicio') window.scrollTo(0, 0);
+  };
+  window.addEventListener('pageshow', resetHomeScroll);
+  window.addEventListener('load', () => {
+    resetHomeScroll();
+    requestAnimationFrame(() => requestAnimationFrame(resetHomeScroll));
+  });
+</script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#020405">
 <meta name="description" content="Leviatán. Discos, cómics, libros y objetos de colección. El legado no se hereda: se conquista.">
 <title>Leviatán — El legado sigue vivo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -639,6 +651,7 @@ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
     window.clearTimeout(safetyTimer);
     overlay.classList.add('is-leaving');
     document.body.classList.remove('intro-active');
+    if (!location.hash || location.hash === '#inicio') window.scrollTo(0, 0);
     startHeroVideo();
     window.setTimeout(() => overlay.remove(), 1250);
   };
