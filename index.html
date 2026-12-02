@@ -1,19 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<!-- Fix: always open the home page at the top, not at a restored mid-page scroll position. -->
-<script>
-  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  const resetHomeScroll = () => {
-    if (!location.hash || location.hash === '#inicio') window.scrollTo(0, 0);
-  };
-  window.addEventListener('pageshow', resetHomeScroll);
-  window.addEventListener('load', () => {
-    resetHomeScroll();
-    requestAnimationFrame(() => requestAnimationFrame(resetHomeScroll));
-  });
-</script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#020405">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#020405">
 <meta name="description" content="Leviatán. Discos, cómics, libros y objetos de colección. El legado no se hereda: se conquista.">
 <title>Leviatán — El legado sigue vivo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -226,14 +214,7 @@ p, li, .hero-lede, .commerce-intro, .how-card p, .principle-copy p {
   padding-bottom: 34px !important;
   isolation: isolate;
   background-color: #020405 !important;
-  background-image:
-    linear-gradient(90deg,
-      rgba(1, 3, 4, .98) 0%,
-      rgba(1, 3, 4, .91) 29%,
-      rgba(1, 3, 4, .63) 53%,
-      rgba(1, 3, 4, .22) 100%),
-    linear-gradient(0deg, rgba(1, 3, 4, .8), transparent 34%, rgba(1, 3, 4, .18)),
-    url("img/estandarte-leviatan.avif") !important;
+  background-image: none !important;
   background-size: cover !important;
   background-position: center center !important;
   background-repeat: no-repeat !important;
@@ -269,10 +250,7 @@ p, li, .hero-lede, .commerce-intro, .how-card p, .principle-copy p {
     min-height: calc(100svh - 72px);
     padding: 72px 20px 26px !important;
     background-position: 58% center !important;
-    background-image:
-      linear-gradient(90deg, rgba(1,3,4,.88), rgba(1,3,4,.55)),
-      linear-gradient(0deg, rgba(1,3,4,.85), transparent 55%),
-      url("img/estandarte-leviatan.webp") !important;
+    background-image: none !important;
   }
   .hero h1 { font-size: clamp(2.45rem, 10vw, 4rem) !important; }
   .manifesto h2, .categories h2, .principle-copy h2, .closing h2,
@@ -332,8 +310,10 @@ p, li, .hero-lede, .commerce-intro, .how-card p, .principle-copy p {
 .hero-backdrop {
   position: absolute !important;
   inset: 0 !important;
-  z-index: -1 !important;
+  z-index: 0 !important;
   display: block !important;
+  width: 100% !important;
+  height: 100% !important;
   overflow: hidden !important;
   pointer-events: none !important;
 }
@@ -349,7 +329,7 @@ p, li, .hero-lede, .commerce-intro, .how-card p, .principle-copy p {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 1;
   pointer-events: none;
   background:
     linear-gradient(90deg, rgba(0,3,5,.94) 0%, rgba(0,3,5,.78) 31%, rgba(0,3,5,.38) 66%, rgba(0,3,5,.18) 100%),
@@ -538,6 +518,21 @@ h3 em,
 }
 .category-card.objects .card-bottom,
 .category-card.objects .card-number { position: relative; z-index: 2; }
+.category-card.objects .object-side-images {
+  position: absolute; z-index: 2; right: 4%; top: 13%;
+  display: flex; flex-direction: column; gap: 8px;
+  width: 23%; max-height: 62%;
+}
+.category-card.objects .object-side-images img {
+  display: block; width: 100%; height: auto; max-height: 92px;
+  object-fit: contain; border: 1px solid rgba(232,228,216,.42);
+  background: rgba(2,4,5,.78); padding: 3px;
+  box-shadow: 0 5px 15px rgba(0,0,0,.45);
+}
+@media (max-width: 600px) {
+  .category-card.objects .object-side-images { right: 3%; top: 12%; width: 22%; }
+  .category-card.objects .object-side-images img { max-height: 70px; }
+}
 @media (max-width: 600px) {
   .category-card.objects .card-object-image { width: 76%; height: 72%; top: 45%; }
 }
@@ -587,7 +582,7 @@ h3 em,
 
 <section class="how-to" id="como-comprar"><p class="eyebrow">CÓMO SE COMPRA</p><h2>TRES PASOS. <em>SIN VUELTAS.</em></h2><p class="commerce-intro">El sistema reserva y consulta; el pago se coordina después de confirmar que cada pieza esté disponible y en el estado informado.</p><div class="how-grid"><article class="how-card"><span>01 / ENCONTRÁS</span><h3>Buscás</h3><p>Explorás el catálogo de música o cómics. Podés buscar por banda, álbum, título, serie, editorial o ISBN. Cada ficha muestra la información disponible.</p></article><article class="how-card"><span>02 / AGREGÁS</span><h3>Armás la comanda</h3><p>En los discos de la selección de portada, tocás «Agregar». Los productos se guardan en tu navegador y podés quitarlos o vaciar el pedido.</p></article><article class="how-card"><span>03 / CERRÁS</span><h3>Enviás el pedido</h3><p>Mandás la comanda por WhatsApp. Leviatán confirma stock y estado; después coordinan el pago y el envío.</p></article></div><div class="how-links"><a href="contacto.html">CONTACTO</a></div></section>
 
-<section class="manifesto" id="legado"><div class="manifesto-main"><p class="eyebrow">DE RAINBOW Y EXCALIBUR A LEVIATÁN</p><h2>LAS HISTORIAS<br>NO TERMINAN.<br><em>CAMBIAN DE MANOS.</em></h2></div><div class="manifesto-text"><p>Antes de Leviatán estuvieron Rainbow y Excalibur. Las ferias del Parque Rivadavia y Parque Centenario. Sábados, domingos y vacaciones enteras entre discos viejos, viñetas de colores, música pesada y buenas historias.</p><p>Hoy estamos en General Cabrera, Córdoba, y a lo largo de todo el país. Promoviendo la cultura, resistiendo al sistema que nos quiere convertir a todos por igual y llevando el Legado de los cómics y el Metal a las próximas generaciones.</p><p class="signature">Federico Gastón Spratt <span>— Leviatán</span></p></div></section>
+<section class="manifesto" id="legado"><div class="manifesto-main"><p class="eyebrow">DE RAINBOW Y EXCALIBUR A LEVIATÁN</p></div><div class="manifesto-text"><p>Antes de Leviatán estuvieron Rainbow y Excalibur. Las ferias del Parque Rivadavia y Parque Centenario. Sábados, domingos y vacaciones enteras entre discos viejos, viñetas de colores, música pesada y buenas historias.</p><p>Hoy estamos en General Cabrera, Córdoba, y a lo largo de todo el país. Promoviendo la cultura, resistiendo al sistema que nos quiere convertir a todos por igual y llevando el Legado de los cómics y el Metal a las próximas generaciones.</p><p class="signature">Federico Gastón Spratt <span>— Leviatán</span></p></div></section>
 
 <section class="categories" id="seleccion"><div class="section-heading"><div><p class="eyebrow">02 / LA BATEA</p><h2>HAY QUE <em>REVOLVER.</em></h2></div><p>No es un catálogo infinito. Es una selección que se descubre pieza por pieza.</p></div><div class="category-grid">
   <a class="category-card metal" href="musica.html"><span class="card-number">01</span><span class="card-symbol">♫</span><span class="card-bottom"><b>MÚSICA</b><small>HEAVY METAL · HARD ROCK · CD</small><i></i></span></a>
@@ -596,13 +591,18 @@ h3 em,
   <a class="category-card objects" href="figuras.html">
     <span class="card-number">04</span>
     <img class="card-object-image" src="img/objeto-hawkman.webp" alt="Figura coleccionable de Hawkman">
+    <div class="object-side-images" aria-label="Más piezas de colección">
+      <img src="img/superman-all-star.webp" alt="All-Star Superman">
+      <img src="img/1984-george-orwell.webp" alt="1984, de George Orwell">
+      <img src="img/stratovarius-survive.webp" alt="Stratovarius, Survive">
+    </div>
     <span class="card-bottom"><b>OBJETOS</b><small>COLECCIONISMO · PIEZAS SINGULARES</small><i></i></span>
   </a>
 </div></section>
 
 <section class="home-commerce" id="comanda"><p class="eyebrow">03 / LA COMANDA</p><h2>ARMÁ TU <em>PEDIDO.</em></h2><p class="commerce-intro">Elegí discos de la selección, agregalos a tu comanda y enviá el pedido por WhatsApp. La reserva no implica pago: primero confirmamos disponibilidad y estado.</p><div class="commerce-grid"><div class="featured-panel"><div class="panel-kicker">HALLAZGOS DE LA BATEA · DISCOS</div><div id="destacados" aria-live="polite"><p class="order-note">Cargando selección de discos…</p></div><p class="order-note">Para explorar el catálogo completo, usá los accesos de Música y Cómics.</p><div class="how-links"><a href="musica.html">VER TODOS LOS DISCOS </a><a href="comics.html">EXPLORAR CÓMICS </a></div></div><aside class="order-panel" aria-labelledby="order-title"><div class="order-head"><h3 id="order-title">TU PEDIDO</h3><span id="carrito-badge" class="carrito-badge"><b>0</b> EN COMANDA</span></div><div id="comanda-cuenta" class="panel-kicker">0 ÍTEMS</div><div id="comanda-lineas"><div class="comanda__vacia">Todavía no agregaste nada.</div></div><div class="order-summary"><span>TOTAL DEL PEDIDO</span><strong id="comanda-total">$ 0</strong></div><div class="order-actions"><a id="comanda-enviar" class="off" href="#" target="_blank" rel="noopener">ENVIAR POR WHATSAPP </a><button id="comanda-vaciar" type="button">VACIAR</button></div><p class="order-note">El carrito guarda tu selección en este navegador. No realiza cobros ni confirma stock automáticamente.</p></aside></div></section>
 
-<section class="closing" id="contacto"><h2>EL LEGADO<br><em>SIGUE VIVO.</em></h2><p>Encontrá esa pieza que estabas buscando. O esa que todavía no sabías que existía.</p><a class="button button-solid" href="https://www.instagram.com/tiendaleviatan/" target="_blank" rel="noopener">CONTACTAR A LEVIATÁN <span></span></a></section>
+
 </main>
 
 
@@ -651,7 +651,6 @@ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
     window.clearTimeout(safetyTimer);
     overlay.classList.add('is-leaving');
     document.body.classList.remove('intro-active');
-    if (!location.hash || location.hash === '#inicio') window.scrollTo(0, 0);
     startHeroVideo();
     window.setTimeout(() => overlay.remove(), 1250);
   };
