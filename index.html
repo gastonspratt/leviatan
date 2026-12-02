@@ -464,6 +464,57 @@ p, li, .hero-lede, .commerce-intro, .how-card p, .principle-copy p {
 }
 </style>
 
+
+<style id="leviatan-desktop-menu-and-final-cleanup">
+/* Desktop: show the full navigation, never the mobile menu control. */
+@media (min-width: 901px) {
+  .menu-toggle { display: none !important; }
+  .main-nav { display: flex !important; }
+}
+/* Mobile: keep the menu button, without a decorative plus or reserved icon space. */
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    text-align: center !important;
+    padding: 10px 18px !important;
+  }
+}
+.closing .eyebrow, .site-footer .footer-meta, .site-footer .footer-brand { display: none !important; }
+</style>
+
+
+<style id="leviatan-metallic-cyan-headings">
+/* Celeste metalizado: acabado de acero azulado, no celeste plano. */
+.hero h1 em,
+.hero h1 span,
+h2 em,
+h3 em,
+.footer-motto em {
+  color: transparent !important;
+  background: linear-gradient(
+    180deg,
+    #f0ffff 0%,
+    #a9f2f6 13%,
+    #51c5d2 28%,
+    #d7ffff 42%,
+    #42b8c8 57%,
+    #a6edf2 72%,
+    #287e8e 88%,
+    #d9ffff 100%
+  ) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow:
+    0 1px 0 rgba(255,255,255,.16),
+    0 2px 5px rgba(0,0,0,.38),
+    0 0 18px rgba(74,205,219,.12) !important;
+}
+</style>
+
 </head>
 <body>
 <div class="leviatan-intro" id="leviatan-intro" aria-label="Introducción de Leviatán">
@@ -477,7 +528,7 @@ p, li, .hero-lede, .commerce-intro, .how-card p, .principle-copy p {
 
 <header class="site-header">
 <a class="wordmark" href="#inicio" aria-label="Leviatán, inicio"><span class="wordmark-mark">L</span><span><b>LEVIATÁN</b><small>DISCOS · CÓMICS · LIBROS</small></span></a>
-<button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">MENÚ <span>＋</span></button>
+<button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">MENÚ</button>
 <nav id="main-nav" class="main-nav">
 <a href="musica.html">Música</a>
 <a href="comics.html">Cómics</a>
@@ -494,7 +545,7 @@ p, li, .hero-lede, .commerce-intro, .how-card p, .principle-copy p {
 <section class="hero">
   <div class="hero-backdrop" aria-hidden="true">
     <video id="leviatan-hero-video" class="hero-backdrop__video"
-           src="video/leviatan-legado-fade-loop.mp4"
+           src="video/leviatan-legado-fade-loop-v2.mp4"
            poster="img/estandarte-leviatan.webp"
            muted autoplay loop playsinline preload="auto"></video>
   </div>
@@ -514,12 +565,10 @@ p, li, .hero-lede, .commerce-intro, .how-card p, .principle-copy p {
 
 <section class="home-commerce" id="comanda"><p class="eyebrow">03 / LA COMANDA</p><h2>ARMÁ TU <em>PEDIDO.</em></h2><p class="commerce-intro">Elegí discos de la selección, agregalos a tu comanda y enviá el pedido por WhatsApp. La reserva no implica pago: primero confirmamos disponibilidad y estado.</p><div class="commerce-grid"><div class="featured-panel"><div class="panel-kicker">HALLAZGOS DE LA BATEA · DISCOS</div><div id="destacados" aria-live="polite"><p class="order-note">Cargando selección de discos…</p></div><p class="order-note">Para explorar el catálogo completo, usá los accesos de Música y Cómics.</p><div class="how-links"><a href="musica.html">VER TODOS LOS DISCOS </a><a href="comics.html">EXPLORAR CÓMICS </a></div></div><aside class="order-panel" aria-labelledby="order-title"><div class="order-head"><h3 id="order-title">TU PEDIDO</h3><span id="carrito-badge" class="carrito-badge"><b>0</b> EN COMANDA</span></div><div id="comanda-cuenta" class="panel-kicker">0 ÍTEMS</div><div id="comanda-lineas"><div class="comanda__vacia">Todavía no agregaste nada.</div></div><div class="order-summary"><span>TOTAL DEL PEDIDO</span><strong id="comanda-total">$ 0</strong></div><div class="order-actions"><a id="comanda-enviar" class="off" href="#" target="_blank" rel="noopener">ENVIAR POR WHATSAPP </a><button id="comanda-vaciar" type="button">VACIAR</button></div><p class="order-note">El carrito guarda tu selección en este navegador. No realiza cobros ni confirma stock automáticamente.</p></aside></div></section>
 
-<section class="closing" id="contacto"><p class="eyebrow">06 / EL VIAJE CONTINÚA</p><h2>EL LEGADO<br><em>SIGUE VIVO.</em></h2><p>Encontrá esa pieza que estabas buscando. O esa que todavía no sabías que existía.</p><a class="button button-solid" href="https://www.instagram.com/tiendaleviatan/" target="_blank" rel="noopener">CONTACTAR A LEVIATÁN <span></span></a></section>
+<section class="closing" id="contacto"><h2>EL LEGADO<br><em>SIGUE VIVO.</em></h2><p>Encontrá esa pieza que estabas buscando. O esa que todavía no sabías que existía.</p><a class="button button-solid" href="https://www.instagram.com/tiendaleviatan/" target="_blank" rel="noopener">CONTACTAR A LEVIATÁN <span></span></a></section>
 </main>
 
-<footer class="site-footer">
-  <div class="footer-motto">EL LEGADO <em>SIGUE VIVO.</em></div>
-</footer>
+
 
 <script>
 const toggle=document.querySelector('.menu-toggle');
