@@ -515,6 +515,22 @@ h3 em,
 }
 </style>
 
+<style id="leviatan-hawkman-category">
+.category-card.objects { position: relative; isolation: isolate; overflow: hidden; }
+.category-card.objects .card-object-image {
+  position: absolute; z-index: 1; left: 50%; top: 47%;
+  transform: translate(-50%, -50%); width: 72%; height: 74%;
+  object-fit: contain; object-position: center;
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, .58));
+  pointer-events: none;
+}
+.category-card.objects .card-bottom,
+.category-card.objects .card-number { position: relative; z-index: 2; }
+@media (max-width: 600px) {
+  .category-card.objects .card-object-image { width: 76%; height: 72%; top: 45%; }
+}
+</style>
+
 </head>
 <body>
 <div class="leviatan-intro" id="leviatan-intro" aria-label="Introducción de Leviatán">
@@ -561,7 +577,16 @@ h3 em,
 
 <section class="manifesto" id="legado"><div class="manifesto-main"><p class="eyebrow">DE RAINBOW Y EXCALIBUR A LEVIATÁN</p><h2>LAS HISTORIAS<br>NO TERMINAN.<br><em>CAMBIAN DE MANOS.</em></h2></div><div class="manifesto-text"><p>Antes de Leviatán estuvieron Rainbow y Excalibur. Las ferias del Parque Rivadavia y Parque Centenario. Sábados, domingos y vacaciones enteras entre discos viejos, viñetas de colores, música pesada y buenas historias.</p><p>Hoy estamos en General Cabrera, Córdoba, y a lo largo de todo el país. Promoviendo la cultura, resistiendo al sistema que nos quiere convertir a todos por igual y llevando el Legado de los cómics y el Metal a las próximas generaciones.</p><p class="signature">Federico Gastón Spratt <span>— Leviatán</span></p></div></section>
 
-<section class="categories" id="seleccion"><div class="section-heading"><div><p class="eyebrow">02 / LA BATEA</p><h2>HAY QUE <em>REVOLVER.</em></h2></div><p>No es un catálogo infinito. Es una selección que se descubre pieza por pieza.</p></div><div class="category-grid"><a class="category-card metal" href="musica.html"><span class="card-number">01</span><span class="card-symbol">♫</span><span class="card-bottom"><b>MÚSICA</b><small>HEAVY METAL · HARD ROCK · CD</small><i></i></span></a><a class="category-card comics" href="comics.html"><span class="card-number">02</span><span class="card-symbol">✳</span><span class="card-bottom"><b>CÓMICS</b><small>HISTORIETA · NOVELA GRÁFICA</small><i></i></span></a><a class="category-card books" href="libros.html"><span class="card-number">03</span><span class="card-symbol">▤</span><span class="card-bottom"><b>LIBROS</b><small>NARRATIVA · AUTORES ELEGIDOS</small><i></i></span></a><a class="category-card objects" href="figuras.html"><span class="card-number">04</span><span class="card-symbol">◇</span><span class="card-bottom"><b>OBJETOS</b><small>COLECCIONISMO · PIEZAS SINGULARES</small><i></i></span></a></div></section>
+<section class="categories" id="seleccion"><div class="section-heading"><div><p class="eyebrow">02 / LA BATEA</p><h2>HAY QUE <em>REVOLVER.</em></h2></div><p>No es un catálogo infinito. Es una selección que se descubre pieza por pieza.</p></div><div class="category-grid">
+  <a class="category-card metal" href="musica.html"><span class="card-number">01</span><span class="card-symbol">♫</span><span class="card-bottom"><b>MÚSICA</b><small>HEAVY METAL · HARD ROCK · CD</small><i></i></span></a>
+  <a class="category-card comics" href="comics.html"><span class="card-number">02</span><span class="card-symbol">✳</span><span class="card-bottom"><b>CÓMICS</b><small>HISTORIETA · NOVELA GRÁFICA</small><i></i></span></a>
+  <a class="category-card books" href="libros.html"><span class="card-number">03</span><span class="card-symbol">▤</span><span class="card-bottom"><b>LIBROS</b><small>NARRATIVA · AUTORES ELEGIDOS</small><i></i></span></a>
+  <a class="category-card objects" href="figuras.html">
+    <span class="card-number">04</span>
+    <img class="card-object-image" src="img/objeto-hawkman.webp" alt="Figura coleccionable de Hawkman">
+    <span class="card-bottom"><b>OBJETOS</b><small>COLECCIONISMO · PIEZAS SINGULARES</small><i></i></span>
+  </a>
+</div></section>
 
 <section class="home-commerce" id="comanda"><p class="eyebrow">03 / LA COMANDA</p><h2>ARMÁ TU <em>PEDIDO.</em></h2><p class="commerce-intro">Elegí discos de la selección, agregalos a tu comanda y enviá el pedido por WhatsApp. La reserva no implica pago: primero confirmamos disponibilidad y estado.</p><div class="commerce-grid"><div class="featured-panel"><div class="panel-kicker">HALLAZGOS DE LA BATEA · DISCOS</div><div id="destacados" aria-live="polite"><p class="order-note">Cargando selección de discos…</p></div><p class="order-note">Para explorar el catálogo completo, usá los accesos de Música y Cómics.</p><div class="how-links"><a href="musica.html">VER TODOS LOS DISCOS </a><a href="comics.html">EXPLORAR CÓMICS </a></div></div><aside class="order-panel" aria-labelledby="order-title"><div class="order-head"><h3 id="order-title">TU PEDIDO</h3><span id="carrito-badge" class="carrito-badge"><b>0</b> EN COMANDA</span></div><div id="comanda-cuenta" class="panel-kicker">0 ÍTEMS</div><div id="comanda-lineas"><div class="comanda__vacia">Todavía no agregaste nada.</div></div><div class="order-summary"><span>TOTAL DEL PEDIDO</span><strong id="comanda-total">$ 0</strong></div><div class="order-actions"><a id="comanda-enviar" class="off" href="#" target="_blank" rel="noopener">ENVIAR POR WHATSAPP </a><button id="comanda-vaciar" type="button">VACIAR</button></div><p class="order-note">El carrito guarda tu selección en este navegador. No realiza cobros ni confirma stock automáticamente.</p></aside></div></section>
 
