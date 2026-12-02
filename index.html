@@ -474,7 +474,7 @@ p, li, .hero-lede, .commerce-intro, .how-card p, .principle-copy p {
     padding: 10px 18px !important;
   }
 }
-.closing .eyebrow, .site-footer .footer-meta, .site-footer .footer-brand { display: none !important; }
+/* El cierre y el footer permanecen visibles. */
 </style>
 
 
@@ -507,37 +507,134 @@ h3 em,
 }
 </style>
 
-<style id="leviatan-hawkman-category">
-.category-card.objects { position: relative; isolation: isolate; overflow: hidden; }
-.category-card.objects .card-object-image {
-  position: absolute; z-index: 1; left: 50%; top: 47%;
-  transform: translate(-50%, -50%); width: 72%; height: 74%;
-  object-fit: contain; object-position: center;
-  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, .58));
+<style id="leviatan-final-video-categories-footer">
+/* PORTADA: video MP4 real en primer plano de fondo; sin imagen fija detrás. */
+.hero {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  background: #020405 !important;
+  background-image: none !important;
+}
+.hero-backdrop {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+.hero-backdrop__video {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  opacity: .88 !important;
+}
+.hero::before { z-index: 1 !important; pointer-events: none !important; }
+.hero::after { z-index: 2 !important; pointer-events: none !important; }
+.hero-copy, .hero-bottomline { position: relative !important; z-index: 3 !important; }
+@media (max-width: 700px) {
+  .hero-backdrop__video { object-position: 58% center !important; }
+}
+
+/* Cada portada reemplaza el símbolo de SU categoría; Hawkman queda en Objetos. */
+.category-card { isolation: isolate; }
+.category-card::before { z-index: 0; }
+.category-card::after { z-index: 1; }
+.category-card .card-symbol { display: none !important; }
+.category-card .card-category-image {
+  position: absolute !important;
+  z-index: 2 !important;
+  left: 50% !important;
+  top: 45% !important;
+  transform: translate(-50%, -50%) !important;
+  display: block !important;
+  width: 72% !important;
+  height: 69% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  filter: drop-shadow(0 14px 22px rgba(0,0,0,.58));
   pointer-events: none;
 }
-.category-card.objects .card-bottom,
-.category-card.objects .card-number { position: relative; z-index: 2; }
-.category-card.objects .object-side-images {
-  position: absolute; z-index: 2; right: 4%; top: 13%;
-  display: flex; flex-direction: column; gap: 8px;
-  width: 23%; max-height: 62%;
+.category-card .card-number,
+.category-card .card-bottom { position: relative !important; z-index: 3 !important; }
+.category-card .card-bottom { margin-top: auto; }
+@media (max-width: 640px) {
+  .category-card { min-height: 245px; }
+  .category-card .card-category-image { width: 70% !important; height: 67% !important; top: 44% !important; }
 }
-.category-card.objects .object-side-images img {
-  display: block; width: 100%; height: auto; max-height: 92px;
-  object-fit: contain; border: 1px solid rgba(232,228,216,.42);
-  background: rgba(2,4,5,.78); padding: 3px;
-  box-shadow: 0 5px 15px rgba(0,0,0,.45);
+
+/* El manifiesto conserva su texto y recibe un título nuevo, sin dejar la columna vacía. */
+.manifesto { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr) !important; }
+.manifesto-main h2 { max-width: 620px; }
+
+/* Footer de tres columnas en escritorio y apilado en móviles. */
+.site-footer {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) !important;
+  align-items: center !important;
+  justify-content: stretch !important;
+  gap: 24px !important;
+  min-height: 170px !important;
+  padding: 34px 7vw !important;
+  background: #030607 !important;
+  border-top: 1px solid rgba(121,220,231,.22) !important;
+  text-align: initial !important;
 }
-@media (max-width: 600px) {
-  .category-card.objects .object-side-images { right: 3%; top: 12%; width: 22%; }
-  .category-card.objects .object-side-images img { max-height: 70px; }
+.site-footer .footer-brand {
+  display: block !important;
+  color: #e8e4d8 !important;
+  font: 800 clamp(1.5rem, 2.8vw, 2.2rem) "Aldrich", sans-serif !important;
+  letter-spacing: .12em !important;
+  text-decoration: none !important;
 }
-@media (max-width: 600px) {
-  .category-card.objects .card-object-image { width: 76%; height: 72%; top: 45%; }
+.site-footer .footer-motto {
+  display: block !important;
+  margin: 0 !important;
+  text-align: center !important;
+  color: #d7d2c5 !important;
+  font: 700 clamp(.9rem, 1.4vw, 1.1rem)/1.5 "Cinzel", Georgia, serif !important;
+  letter-spacing: .06em !important;
+}
+.site-footer .footer-meta {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  gap: 7px !important;
+  color: #9ba5a2 !important;
+  font: 700 .72rem "Rajdhani", sans-serif !important;
+  letter-spacing: .1em !important;
+}
+.site-footer .footer-meta a { color: #79dce7 !important; text-decoration: none !important; }
+.site-footer .footer-meta a:hover { color: #fff !important; }
+@media (max-width: 640px) {
+  .site-footer {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 22px 14px !important;
+    padding: 30px 22px !important;
+  }
+  .site-footer .footer-brand { align-self: end; }
+  .site-footer .footer-motto { text-align: right !important; }
+  .site-footer .footer-meta {
+    grid-column: 1 / -1;
+    align-items: flex-start !important;
+    padding-top: 16px;
+    border-top: 1px solid rgba(121,220,231,.16);
+  }
 }
 </style>
-
+<script>
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+window.addEventListener("pageshow", function () {
+  if (!window.location.hash) window.scrollTo(0, 0);
+});
+</script>
 </head>
 <body>
 <div class="leviatan-intro" id="leviatan-intro" aria-label="Introducción de Leviatán">
@@ -568,8 +665,7 @@ h3 em,
 <section class="hero">
   <div class="hero-backdrop" aria-hidden="true">
     <video id="leviatan-hero-video" class="hero-backdrop__video"
-           src="video/leviatan-legado-fade-loop-v2.mp4"
-           poster="img/estandarte-leviatan.webp"
+           src="video/leviatan-legado-fade-loop.mp4"
            muted autoplay loop playsinline preload="auto"></video>
   </div>
   <div class="hero-copy">
@@ -582,28 +678,68 @@ h3 em,
 
 <section class="how-to" id="como-comprar"><p class="eyebrow">CÓMO SE COMPRA</p><h2>TRES PASOS. <em>SIN VUELTAS.</em></h2><p class="commerce-intro">El sistema reserva y consulta; el pago se coordina después de confirmar que cada pieza esté disponible y en el estado informado.</p><div class="how-grid"><article class="how-card"><span>01 / ENCONTRÁS</span><h3>Buscás</h3><p>Explorás el catálogo de música o cómics. Podés buscar por banda, álbum, título, serie, editorial o ISBN. Cada ficha muestra la información disponible.</p></article><article class="how-card"><span>02 / AGREGÁS</span><h3>Armás la comanda</h3><p>En los discos de la selección de portada, tocás «Agregar». Los productos se guardan en tu navegador y podés quitarlos o vaciar el pedido.</p></article><article class="how-card"><span>03 / CERRÁS</span><h3>Enviás el pedido</h3><p>Mandás la comanda por WhatsApp. Leviatán confirma stock y estado; después coordinan el pago y el envío.</p></article></div><div class="how-links"><a href="contacto.html">CONTACTO</a></div></section>
 
-<section class="manifesto" id="legado"><div class="manifesto-main"><p class="eyebrow">DE RAINBOW Y EXCALIBUR A LEVIATÁN</p></div><div class="manifesto-text"><p>Antes de Leviatán estuvieron Rainbow y Excalibur. Las ferias del Parque Rivadavia y Parque Centenario. Sábados, domingos y vacaciones enteras entre discos viejos, viñetas de colores, música pesada y buenas historias.</p><p>Hoy estamos en General Cabrera, Córdoba, y a lo largo de todo el país. Promoviendo la cultura, resistiendo al sistema que nos quiere convertir a todos por igual y llevando el Legado de los cómics y el Metal a las próximas generaciones.</p><p class="signature">Federico Gastón Spratt <span>— Leviatán</span></p></div></section>
+<section class="manifesto" id="legado">
+  <div class="manifesto-main">
+    <p class="eyebrow">DE RAINBOW Y EXCALIBUR A LEVIATÁN</p>
+    <h2>LA CULTURA<br>NO SE PIERDE.<br><em>SE COMPARTE.</em></h2>
+  </div>
+  <div class="manifesto-text">
+    <p>Antes de Leviatán estuvieron Rainbow y Excalibur. Las ferias del Parque Rivadavia y Parque Centenario. Sábados, domingos y vacaciones enteras entre discos viejos, viñetas de colores, música pesada y buenas historias.</p>
+    <p>Hoy estamos en General Cabrera, Córdoba, y a lo largo de todo el país. Promoviendo la cultura, resistiendo al sistema que nos quiere convertir a todos por igual y llevando el Legado de los cómics y el Metal a las próximas generaciones.</p>
+    <p class="signature">Federico Gastón Spratt <span>— Leviatán</span></p>
+  </div>
+</section>
 
-<section class="categories" id="seleccion"><div class="section-heading"><div><p class="eyebrow">02 / LA BATEA</p><h2>HAY QUE <em>REVOLVER.</em></h2></div><p>No es un catálogo infinito. Es una selección que se descubre pieza por pieza.</p></div><div class="category-grid">
-  <a class="category-card metal" href="musica.html"><span class="card-number">01</span><span class="card-symbol">♫</span><span class="card-bottom"><b>MÚSICA</b><small>HEAVY METAL · HARD ROCK · CD</small><i></i></span></a>
-  <a class="category-card comics" href="comics.html"><span class="card-number">02</span><span class="card-symbol">✳</span><span class="card-bottom"><b>CÓMICS</b><small>HISTORIETA · NOVELA GRÁFICA</small><i></i></span></a>
-  <a class="category-card books" href="libros.html"><span class="card-number">03</span><span class="card-symbol">▤</span><span class="card-bottom"><b>LIBROS</b><small>NARRATIVA · AUTORES ELEGIDOS</small><i></i></span></a>
-  <a class="category-card objects" href="figuras.html">
-    <span class="card-number">04</span>
-    <img class="card-object-image" src="img/objeto-hawkman.webp" alt="Figura coleccionable de Hawkman">
-    <div class="object-side-images" aria-label="Más piezas de colección">
-      <img src="img/superman-all-star.webp" alt="All-Star Superman">
-      <img src="img/1984-george-orwell.webp" alt="1984, de George Orwell">
-      <img src="img/stratovarius-survive.webp" alt="Stratovarius, Survive">
-    </div>
-    <span class="card-bottom"><b>OBJETOS</b><small>COLECCIONISMO · PIEZAS SINGULARES</small><i></i></span>
-  </a>
-</div></section>
+<section class="categories" id="seleccion">
+  <div class="section-heading">
+    <div><p class="eyebrow">02 / LA BATEA</p><h2>HAY QUE <em>REVOLVER.</em></h2></div>
+    <p>No es un catálogo infinito. Es una selección que se descubre pieza por pieza.</p>
+  </div>
+  <div class="category-grid">
+    <a class="category-card metal" href="musica.html">
+      <span class="card-number">01</span>
+      <img class="card-category-image" src="img/stratovarius-survive.webp" alt="Stratovarius — Survive, CD">
+      <span class="card-bottom"><b>MÚSICA</b><small>HEAVY METAL · HARD ROCK · CD</small><i></i></span>
+    </a>
+    <a class="category-card comics" href="comics.html">
+      <span class="card-number">02</span>
+      <img class="card-category-image" src="img/superman-all-star.webp" alt="All-Star Superman, edición deluxe">
+      <span class="card-bottom"><b>CÓMICS</b><small>HISTORIETA · NOVELA GRÁFICA</small><i></i></span>
+    </a>
+    <a class="category-card books" href="libros.html">
+      <span class="card-number">03</span>
+      <img class="card-category-image" src="img/1984-george-orwell.webp" alt="1984, de George Orwell">
+      <span class="card-bottom"><b>LIBROS</b><small>NARRATIVA · AUTORES ELEGIDOS</small><i></i></span>
+    </a>
+    <a class="category-card objects" href="figuras.html">
+      <span class="card-number">04</span>
+      <img class="card-category-image" src="img/objeto-hawkman.webp" alt="Figura coleccionable de Hawkman">
+      <span class="card-bottom"><b>OBJETOS</b><small>COLECCIONISMO · PIEZAS SINGULARES</small><i></i></span>
+    </a>
+  </div>
+</section>
 
 <section class="home-commerce" id="comanda"><p class="eyebrow">03 / LA COMANDA</p><h2>ARMÁ TU <em>PEDIDO.</em></h2><p class="commerce-intro">Elegí discos de la selección, agregalos a tu comanda y enviá el pedido por WhatsApp. La reserva no implica pago: primero confirmamos disponibilidad y estado.</p><div class="commerce-grid"><div class="featured-panel"><div class="panel-kicker">HALLAZGOS DE LA BATEA · DISCOS</div><div id="destacados" aria-live="polite"><p class="order-note">Cargando selección de discos…</p></div><p class="order-note">Para explorar el catálogo completo, usá los accesos de Música y Cómics.</p><div class="how-links"><a href="musica.html">VER TODOS LOS DISCOS </a><a href="comics.html">EXPLORAR CÓMICS </a></div></div><aside class="order-panel" aria-labelledby="order-title"><div class="order-head"><h3 id="order-title">TU PEDIDO</h3><span id="carrito-badge" class="carrito-badge"><b>0</b> EN COMANDA</span></div><div id="comanda-cuenta" class="panel-kicker">0 ÍTEMS</div><div id="comanda-lineas"><div class="comanda__vacia">Todavía no agregaste nada.</div></div><div class="order-summary"><span>TOTAL DEL PEDIDO</span><strong id="comanda-total">$ 0</strong></div><div class="order-actions"><a id="comanda-enviar" class="off" href="#" target="_blank" rel="noopener">ENVIAR POR WHATSAPP </a><button id="comanda-vaciar" type="button">VACIAR</button></div><p class="order-note">El carrito guarda tu selección en este navegador. No realiza cobros ni confirma stock automáticamente.</p></aside></div></section>
 
 
+<section class="closing" id="contacto">
+  <p class="eyebrow">DISCOS · CÓMICS · LIBROS · OBJETOS</p>
+  <h2>CADA PIEZA<br>TIENE SU <em>HISTORIA.</em></h2>
+  <p>Discos, cómics, libros y objetos elegidos para quienes disfrutan descubrir algo que vale la pena conservar.</p>
+  <a class="button button-solid" href="https://www.instagram.com/tiendaleviatan/" target="_blank" rel="noopener">CONTACTAR A LEVIATÁN</a>
+</section>
 </main>
+
+<footer class="site-footer" id="pie">
+  <a class="footer-brand" href="#inicio" aria-label="Tienda Leviatán, volver al inicio">LEVIATÁN</a>
+  <p class="footer-motto">DISCOS · CÓMICS · LIBROS<br><em>OBJETOS CON HISTORIA</em></p>
+  <div class="footer-meta">
+    <span>GENERAL CABRERA · CÓRDOBA</span>
+    <a href="https://www.instagram.com/tiendaleviatan/" target="_blank" rel="noopener">INSTAGRAM</a>
+    <a href="#inicio">VOLVER AL INICIO ↑</a>
+    <span>© 2026 TIENDA LEVIATÁN</span>
+  </div>
+</footer>
 
 
 
@@ -641,8 +777,13 @@ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
   const startHeroVideo = () => {
     if (!heroVideo) return;
     heroVideo.muted = true;
-    const attempt = heroVideo.play();
-    if (attempt?.catch) attempt.catch(() => {});
+    heroVideo.loop = true;
+    const playWhenReady = () => {
+      const attempt = heroVideo.play();
+      if (attempt?.catch) attempt.catch(() => {});
+    };
+    if (heroVideo.readyState >= 2) playWhenReady();
+    else heroVideo.addEventListener('canplay', playWhenReady, { once: true });
   };
 
   const finishIntro = () => {
