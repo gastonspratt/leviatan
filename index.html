@@ -394,6 +394,76 @@ p, li, .hero-lede, .commerce-intro, .how-card p, .principle-copy p {
 .footer-motto em { color: #79dce7 !important; font-style: normal; }
 </style>
 
+
+<style id="leviatan-button-centering-and-shape">
+/* Center every button label; remove the empty icon slot left by the deleted arrows. */
+.button,
+.button-solid,
+.hero .button,
+.order-actions a,
+.order-actions button,
+.btn-agregar,
+.menu-toggle,
+.leviatan-intro__skip {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  vertical-align: middle;
+  gap: 0 !important;
+  line-height: 1.15 !important;
+  white-space: normal;
+}
+.button span,
+.button-solid span,
+.order-actions a span,
+.order-actions button span,
+.btn-agregar span {
+  display: none !important;
+  width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* A proper pointed metal plaque: pointed at both ends, not clipped corners. */
+.button,
+.button-solid,
+.hero .button,
+.order-actions a,
+.order-actions button,
+.btn-agregar {
+  border-radius: 0 !important;
+  clip-path: polygon(
+    0 50%,
+    10% 0,
+    90% 0,
+    100% 50%,
+    90% 100%,
+    10% 100%
+  ) !important;
+  min-height: 50px;
+  padding: 13px 34px !important;
+  box-sizing: border-box;
+  letter-spacing: .12em !important;
+  font-weight: 700 !important;
+}
+.hero .button-solid {
+  min-width: 245px;
+}
+.order-actions a,
+.order-actions button,
+.btn-agregar {
+  min-height: 42px;
+  padding: 10px 26px !important;
+}
+.menu-toggle {
+  text-align: center !important;
+}
+@media (max-width: 700px) {
+  .hero .button-solid { min-width: 220px; }
+}
+</style>
+
 </head>
 <body>
 <div class="leviatan-intro" id="leviatan-intro" aria-label="Introducción de Leviatán">
@@ -424,7 +494,7 @@ p, li, .hero-lede, .commerce-intro, .how-card p, .principle-copy p {
 <section class="hero">
   <div class="hero-backdrop" aria-hidden="true">
     <video id="leviatan-hero-video" class="hero-backdrop__video"
-           src="video/leviatan-legado-loop.mp4"
+           src="video/leviatan-legado-fade-loop.mp4"
            poster="img/estandarte-leviatan.webp"
            muted autoplay loop playsinline preload="auto"></video>
   </div>
