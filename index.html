@@ -2,8 +2,28 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#020405">
-<meta name="description" content="Leviatán. Discos, cómics, libros y objetos de colección. El legado no se hereda: se conquista.">
-<title>Leviatán — El legado sigue vivo</title>
+<meta name="description" content="Tienda de discos, cómics, libros y objetos de colección en General Cabrera, Córdoba. Envíos a todo el país.">
+<title>Leviatán — Discos, cómics y libros con historia</title>
+<link rel="canonical" href="https://tiendaleviatan.com/">
+
+<!-- Open Graph: tarjeta al compartir en WhatsApp / Instagram / Facebook.
+     Creá img/og-leviatan.jpg (1200x630, JPG) para que aparezca la imagen. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Leviatán">
+<meta property="og:title" content="Leviatán — Discos, cómics y libros con historia">
+<meta property="og:description" content="Discos, cómics, libros y objetos de colección. Envíos a todo el país desde General Cabrera, Córdoba.">
+<meta property="og:url" content="https://tiendaleviatan.com/">
+<meta property="og:image" content="https://tiendaleviatan.com/img/og-leviatan.jpg">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Si el intro ya se vio en esta sesión, se oculta antes de pintar (evita el parpadeo). -->
+<script>
+try { if (sessionStorage.getItem('leviatan-intro-visto') === '1') {
+  document.write('<style>.leviatan-intro{display:none!important}body.intro-active{overflow:auto!important}</style>');
+} } catch (e) {}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Cinzel:wght@500;600;700;800&family=Exo+2:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -629,6 +649,66 @@ h3 em,
   }
 }
 </style>
+
+<style id="leviatan-trust-and-whatsapp">
+/* Segundo botón de la portada: mismo metal, más discreto. */
+.hero .button-ghost {
+  background: rgba(2, 8, 10, .55) !important;
+  border: 1px solid rgba(121, 220, 231, .4) !important;
+  color: #d9eef0 !important;
+  text-decoration: none;
+  min-width: 0;
+}
+.hero .button-ghost:hover { border-color: rgba(121, 220, 231, .85) !important; color: #fff !important; }
+.hero .hero-actions { flex-wrap: wrap; }
+
+/* Franja de confianza justo debajo de la portada. */
+.trust-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: rgba(121, 220, 231, .16);
+  border-top: 1px solid rgba(121, 220, 231, .22);
+  border-bottom: 1px solid rgba(121, 220, 231, .22);
+}
+.trust-strip div {
+  background: #040a0c;
+  padding: 20px 18px;
+  text-align: center;
+  font: 700 .82rem/1.45 "Rajdhani", sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #cfe3e5;
+}
+.trust-strip b { display: block; color: #79dce7; font-weight: 700; letter-spacing: .12em; }
+@media (max-width: 760px) {
+  .trust-strip { grid-template-columns: 1fr 1fr; }
+  .trust-strip div { padding: 16px 10px; font-size: .74rem; }
+}
+
+/* Botón flotante de WhatsApp (abajo a la izquierda; el carrito queda a la derecha). */
+.wa-float {
+  position: fixed;
+  left: clamp(14px, 2vw, 28px);
+  bottom: clamp(14px, 2vw, 28px);
+  z-index: 9000;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: #0d2b22;
+  border: 1px solid rgba(80, 220, 160, .55);
+  border-radius: 999px;
+  color: #e6fff3;
+  font: 700 .82rem "Rajdhani", sans-serif;
+  letter-spacing: .1em;
+  text-decoration: none;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .5);
+}
+.wa-float:hover { border-color: #5fe3a8; box-shadow: 0 8px 28px rgba(0,0,0,.5), 0 0 22px rgba(80,220,160,.25); }
+.wa-float svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+@media (max-width: 520px) { .wa-float span { display: none; } .wa-float { padding: 14px; } }
+</style>
 <script>
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 window.addEventListener("pageshow", function () {
@@ -662,22 +742,70 @@ window.addEventListener("pageshow", function () {
 </header>
 
 <main id="inicio">
+
+<!-- 1. PORTADA -->
 <section class="hero">
   <div class="hero-backdrop" aria-hidden="true">
     <video id="leviatan-hero-video" class="hero-backdrop__video"
            src="video/leviatan-legado-fade-loop.mp4"
-           muted autoplay loop playsinline preload="auto"></video>
+           muted autoplay loop playsinline preload="metadata"></video>
   </div>
   <div class="hero-copy">
     <p class="eyebrow"><span class="eyebrow-line"></span> UNA BATEA. MUCHAS VIDAS.</p>
     <h1>EL ARTE DE<br>PENSAR POR<br><em>CUENTA PROPIA.</em></h1>
-    <p class="hero-lede">Discos singulares, ediciones especiales y cómics para descubrir. Cada pieza reúne música, historias y cultura para quienes construyen su propio camino.</p>
-    <div class="hero-actions"><a class="button button-solid" href="#seleccion">REVOLVER LA BATEA</a></div>
+    <p class="hero-lede">Discos, cómics y libros con historia, elegidos uno por uno. Envíos a todo el país desde General Cabrera, Córdoba.</p>
+    <div class="hero-actions">
+      <a class="button button-solid" href="#comanda">VER DISCOS DISPONIBLES</a>
+      <a class="button button-ghost" href="#seleccion">EXPLORAR CATEGORÍAS</a>
+    </div>
   </div>
 </section>
 
+<!-- 2. FRANJA DE CONFIANZA -->
+<div class="trust-strip" role="list">
+  <div role="listitem"><b>Envíos</b>a todo el país</div>
+  <div role="listitem"><b>Stock y estado</b>confirmados antes de cobrar</div>
+  <div role="listitem"><b>Atención directa</b>por WhatsApp</div>
+  <div role="listitem"><b>General Cabrera</b>Córdoba, Argentina</div>
+</div>
+
+<!-- 3. PRODUCTOS Y PEDIDO (antes estaba al final) -->
+<section class="home-commerce" id="comanda"><p class="eyebrow">01 / LA COMANDA</p><h2>ARMÁ TU <em>PEDIDO.</em></h2><p class="commerce-intro">Elegí tus piezas de la selección, armá tu comanda y enviala por WhatsApp. Confirmamos disponibilidad y estado antes de coordinar el pago y el envío.</p><div class="commerce-grid"><div class="featured-panel"><div class="panel-kicker">HALLAZGOS DE LA BATEA · DISCOS</div><div id="destacados" aria-live="polite"><p class="order-note">Cargando selección de discos…</p></div><p class="order-note">Para explorar el catálogo completo, usá los accesos de Música y Cómics.</p><div class="how-links"><a href="musica.html">VER TODOS LOS DISCOS </a><a href="comics.html">EXPLORAR CÓMICS </a></div></div><aside class="order-panel" aria-labelledby="order-title"><div class="order-head"><h3 id="order-title">TU PEDIDO</h3><span id="carrito-badge" class="carrito-badge"><b>0</b> EN COMANDA</span></div><div id="comanda-cuenta" class="panel-kicker">0 ÍTEMS</div><div id="comanda-lineas"><div class="comanda__vacia">Tu próxima historia empieza con una elección.</div></div><div class="order-summary"><span>TOTAL DEL PEDIDO</span><strong id="comanda-total">$ 0</strong></div><div class="order-actions"><a id="comanda-enviar" class="off" href="#" target="_blank" rel="noopener">ENVIAR POR WHATSAPP </a><button id="comanda-vaciar" type="button">VACIAR</button></div><p class="order-note">Tu selección queda guardada en este navegador. Desde acá podés revisar cada pieza y preparar tu consulta.</p></aside></div></section>
+
+<!-- 4. CÓMO SE COMPRA -->
 <section class="how-to" id="como-comprar"><p class="eyebrow">CÓMO SE COMPRA</p><h2>ELEGIR CON LIBERTAD. <em>COMPARTIR HISTORIAS.</em></h2><p class="commerce-intro">Cada pedido reúne una selección personal. Confirmamos disponibilidad y estado de cada pieza antes de coordinar el pago y el envío.</p><div class="how-grid"><article class="how-card"><span>01 / ENCONTRÁS</span><h3>Buscás</h3><p>Explorás el catálogo de música o cómics. Podés buscar por banda, álbum, título, serie, editorial o ISBN. Cada ficha muestra la información disponible.</p></article><article class="how-card"><span>02 / AGREGÁS</span><h3>Armás la comanda</h3><p>En los discos de la selección de portada, tocás «Agregar». Los productos se guardan en tu navegador y podés quitarlos o vaciar el pedido.</p></article><article class="how-card"><span>03 / CERRÁS</span><h3>Enviás el pedido</h3><p>Mandás la comanda por WhatsApp. Leviatán confirma stock y estado; después coordinan el pago y el envío.</p></article></div><div class="how-links"><a href="contacto.html">CONTACTO</a></div></section>
 
+<!-- 5. CATEGORÍAS -->
+<section class="categories" id="seleccion">
+  <div class="section-heading">
+    <div><p class="eyebrow">02 / LA BATEA</p><h2>UNA VIDA <em>ROMPIENDO EL MOLDE.</em></h2></div>
+    <p>Una selección de discos, cómics, libros y objetos elegidos por su historia, su música y su identidad.</p>
+  </div>
+  <div class="category-grid">
+    <a class="category-card metal" href="musica.html">
+      <span class="card-number">01</span>
+      <img class="card-category-image" src="img/stratovarius-survive.webp" alt="Stratovarius — Survive, CD" loading="lazy">
+      <span class="card-bottom"><b>MÚSICA</b><small>HEAVY METAL · HARD ROCK · CD</small><i></i></span>
+    </a>
+    <a class="category-card comics" href="comics.html">
+      <span class="card-number">02</span>
+      <img class="card-category-image" src="img/superman-all-star.webp" alt="All-Star Superman, edición deluxe" loading="lazy">
+      <span class="card-bottom"><b>CÓMICS</b><small>HISTORIETA · NOVELA GRÁFICA</small><i></i></span>
+    </a>
+    <a class="category-card books" href="libros.html">
+      <span class="card-number">03</span>
+      <img class="card-category-image" src="img/1984-george-orwell.webp" alt="1984, de George Orwell" loading="lazy">
+      <span class="card-bottom"><b>LIBROS</b><small>LEER COMO REBELDÍA</small><i></i></span>
+    </a>
+    <a class="category-card objects" href="figuras.html">
+      <span class="card-number">04</span>
+      <img class="card-category-image" src="img/objeto-hawkman.webp" alt="Figura coleccionable de Hawkman" loading="lazy">
+      <span class="card-bottom"><b>OBJETOS</b><small>COLECCIONISMO · PIEZAS CON HISTORIA</small><i></i></span>
+    </a>
+  </div>
+</section>
+
+<!-- 6. HISTORIA (manifiesto): para quien ya está interesado -->
 <section class="manifesto" id="legado">
   <div class="manifesto-main">
     <p class="eyebrow">DE RAINBOW Y EXCALIBUR A LEVIATÁN</p>
@@ -690,43 +818,12 @@ window.addEventListener("pageshow", function () {
   </div>
 </section>
 
-<section class="categories" id="seleccion">
-  <div class="section-heading">
-    <div><p class="eyebrow">02 / LA BATEA</p><h2>UNA VIDA <em>ROMPIENDO EL MOLDE.</em></h2></div>
-    <p>Una selección de discos, cómics, libros y objetos elegidos por su historia, su música y su identidad.</p>
-  </div>
-  <div class="category-grid">
-    <a class="category-card metal" href="musica.html">
-      <span class="card-number">01</span>
-      <img class="card-category-image" src="img/stratovarius-survive.webp" alt="Stratovarius — Survive, CD">
-      <span class="card-bottom"><b>MÚSICA</b><small>HEAVY METAL · HARD ROCK · CD</small><i></i></span>
-    </a>
-    <a class="category-card comics" href="comics.html">
-      <span class="card-number">02</span>
-      <img class="card-category-image" src="img/superman-all-star.webp" alt="All-Star Superman, edición deluxe">
-      <span class="card-bottom"><b>CÓMICS</b><small>HISTORIETA · NOVELA GRÁFICA</small><i></i></span>
-    </a>
-    <a class="category-card books" href="libros.html">
-      <span class="card-number">03</span>
-      <img class="card-category-image" src="img/1984-george-orwell.webp" alt="1984, de George Orwell">
-      <span class="card-bottom"><b>LIBROS</b><small>LEER COMO REBELDÍA</small><i></i></span>
-    </a>
-    <a class="category-card objects" href="figuras.html">
-      <span class="card-number">04</span>
-      <img class="card-category-image" src="img/objeto-hawkman.webp" alt="Figura coleccionable de Hawkman">
-      <span class="card-bottom"><b>OBJETOS</b><small>COLECCIONISMO · PIEZAS CON HISTORIA</small><i></i></span>
-    </a>
-  </div>
-</section>
-
-<section class="home-commerce" id="comanda"><p class="eyebrow">03 / LA COMANDA</p><h2>ARMÁ TU <em>PEDIDO.</em></h2><p class="commerce-intro">Elegí tus piezas de la selección, armá tu comanda y enviala por WhatsApp. Confirmamos disponibilidad y estado antes de coordinar el pago y el envío.</p><div class="commerce-grid"><div class="featured-panel"><div class="panel-kicker">HALLAZGOS DE LA BATEA · DISCOS</div><div id="destacados" aria-live="polite"><p class="order-note">Cargando selección de discos…</p></div><p class="order-note">Para explorar el catálogo completo, usá los accesos de Música y Cómics.</p><div class="how-links"><a href="musica.html">VER TODOS LOS DISCOS </a><a href="comics.html">EXPLORAR CÓMICS </a></div></div><aside class="order-panel" aria-labelledby="order-title"><div class="order-head"><h3 id="order-title">TU PEDIDO</h3><span id="carrito-badge" class="carrito-badge"><b>0</b> EN COMANDA</span></div><div id="comanda-cuenta" class="panel-kicker">0 ÍTEMS</div><div id="comanda-lineas"><div class="comanda__vacia">Tu próxima historia empieza con una elección.</div></div><div class="order-summary"><span>TOTAL DEL PEDIDO</span><strong id="comanda-total">$ 0</strong></div><div class="order-actions"><a id="comanda-enviar" class="off" href="#" target="_blank" rel="noopener">ENVIAR POR WHATSAPP </a><button id="comanda-vaciar" type="button">VACIAR</button></div><p class="order-note">Tu selección queda guardada en este navegador. Desde acá podés revisar cada pieza y preparar tu consulta.</p></aside></div></section>
-
-
+<!-- 7. CIERRE: ahora lleva a WhatsApp -->
 <section class="closing" id="contacto">
   <p class="eyebrow">DISCOS · CÓMICS · LIBROS · OBJETOS</p>
   <h2>CADA PIEZA<br>TIENE SU <em>HISTORIA.</em></h2>
   <p>Discos, cómics, libros y objetos elegidos para quienes disfrutan descubrir algo que vale la pena conservar.</p>
-  <a class="button button-solid" href="https://www.instagram.com/tiendaleviatan/" target="_blank" rel="noopener">CONTACTAR A LEVIATÁN</a>
+  <a class="button button-solid" href="https://wa.me/549XXXXXXXXXX?text=Hola%20Leviat%C3%A1n%2C%20vi%20la%20web%20y%20quer%C3%ADa%20consultar%20por..." target="_blank" rel="noopener">ESCRIBIR A LEVIATÁN</a>
 </section>
 </main>
 
@@ -741,7 +838,11 @@ window.addEventListener("pageshow", function () {
   </div>
 </footer>
 
-
+<!-- Botón flotante de WhatsApp. Reemplazá 549XXXXXXXXXX por tu número (código de país + área + número, sin + ni espacios). -->
+<a class="wa-float" href="https://wa.me/549XXXXXXXXXX?text=Hola%20Leviat%C3%A1n%2C%20vi%20la%20web%20y%20quer%C3%ADa%20consultar%20por..." target="_blank" rel="noopener" aria-label="Consultar por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+  <span>CONSULTAR</span>
+</a>
 
 <script>
 const toggle=document.querySelector('.menu-toggle');
@@ -763,16 +864,6 @@ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
   const introVideo = document.getElementById('leviatan-intro-video');
   const heroVideo = document.getElementById('leviatan-hero-video');
   const skip = document.getElementById('leviatan-intro-skip');
-  if (!overlay || !introVideo) {
-    heroVideo?.play().catch(() => {});
-    return;
-  }
-
-  document.body.classList.add('intro-active');
-  if (heroVideo) heroVideo.pause();
-
-  let finished = false;
-  let safetyTimer;
 
   const startHeroVideo = () => {
     if (!heroVideo) return;
@@ -786,10 +877,28 @@ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
     else heroVideo.addEventListener('canplay', playWhenReady, { once: true });
   };
 
+  // El intro se muestra una sola vez por sesión.
+  let yaVisto = false;
+  try { yaVisto = sessionStorage.getItem('leviatan-intro-visto') === '1'; } catch (e) {}
+
+  if (!overlay || !introVideo || yaVisto) {
+    overlay?.remove();
+    document.body.classList.remove('intro-active');
+    startHeroVideo();
+    return;
+  }
+
+  document.body.classList.add('intro-active');
+  if (heroVideo) heroVideo.pause();
+
+  let finished = false;
+  let safetyTimer;
+
   const finishIntro = () => {
     if (finished) return;
     finished = true;
     window.clearTimeout(safetyTimer);
+    try { sessionStorage.setItem('leviatan-intro-visto', '1'); } catch (e) {}
     overlay.classList.add('is-leaving');
     document.body.classList.remove('intro-active');
     startHeroVideo();
@@ -799,7 +908,8 @@ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
   skip?.addEventListener('click', finishIntro);
   introVideo.addEventListener('ended', finishIntro, { once: true });
   introVideo.addEventListener('error', finishIntro, { once: true });
-  safetyTimer = window.setTimeout(finishIntro, 13000);
+  // Si el video no carga rápido (datos móviles), no se bloquea la web.
+  safetyTimer = window.setTimeout(finishIntro, 6000);
 
   const playAttempt = introVideo.play();
   if (playAttempt?.catch) playAttempt.catch(finishIntro);
