@@ -1,0 +1,295 @@
+/* ==========================================================
+   LEVIATÁN · estilos compartidos (todas las páginas)
+   Se carga DESPUÉS de styles.css y de los estilos propios de
+   cada página. Acá vive: tokens, tipografía, header, botones,
+   footer, botón de WhatsApp y foco de teclado.
+   ========================================================== */
+
+:root {
+  color-scheme: dark;
+  --leviatan-black: #020405;
+  --leviatan-deep: #071014;
+  --leviatan-metal: #aeb8bb;
+  --leviatan-ice: #79dce7;
+  --leviatan-rust: #8d382d;
+  --leviatan-ivory: #e8e4d8;
+  --lv-paper: #e8e4d8;
+  --lv-muted: #9fb0b2;
+  --lv-line: rgba(133, 185, 191, .25);
+  --lv-panel: #070d10;
+}
+html { scroll-behavior: smooth; background: var(--leviatan-black); font-size: 16px; }
+body {
+  background: var(--leviatan-black) !important;
+  color: var(--leviatan-ivory);
+  font-family: "Exo 2", sans-serif !important;
+  font-size: 17px !important;
+}
+@media (max-width: 700px) { body { font-size: 16px !important; } }
+
+/* ---------- Tipografía ---------- */
+h1, h2, h3, .wordmark b, .footer-brand, .order-head h3 {
+  font-family: "Cinzel", Georgia, serif !important;
+  letter-spacing: .025em;
+}
+.eyebrow, .panel-kicker, .art-caption, .footer-meta, .main-nav,
+.button, .text-link, .menu-toggle {
+  font-family: "Rajdhani", sans-serif !important;
+  letter-spacing: .13em;
+  font-weight: 700;
+}
+.eyebrow, .panel-kicker, .art-caption, .footer-meta, .main-nav,
+.button, .text-link, .menu-toggle,
+.how-links a, .order-actions a, .order-actions button {
+  font-size: .82rem !important;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  background: rgba(1, 4, 6, .94) !important;
+  border-bottom: 1px solid rgba(112, 198, 207, .22) !important;
+  backdrop-filter: blur(16px);
+}
+.wordmark-mark {
+  border: 1px solid rgba(121, 220, 231, .65) !important;
+  color: var(--leviatan-ice) !important;
+  box-shadow: inset 0 0 18px rgba(45, 177, 194, .12), 0 0 18px rgba(45, 177, 194, .08);
+}
+.wordmark b { font-family: "Aldrich", sans-serif !important; letter-spacing: .12em; }
+.wordmark small { font-family: "Rajdhani", sans-serif !important; letter-spacing: .2em; }
+.main-nav a { text-transform: uppercase; }
+.main-nav a:hover,
+.main-nav a[aria-current="page"],
+.main-nav .nav-contact { color: var(--leviatan-ice) !important; }
+
+/* ---------- Botones ---------- */
+.button-solid, .order-actions a, .btn-agregar {
+  background: linear-gradient(135deg, #16414a, #0b2026) !important;
+  border: 1px solid rgba(121, 220, 231, .55) !important;
+  color: #e9f7f7 !important;
+}
+.button-solid:hover, .order-actions a:hover, .btn-agregar:hover {
+  box-shadow: 0 0 24px rgba(71, 194, 207, .18);
+}
+.order-actions a, .order-actions button, .how-links a {
+  border-color: rgba(121, 220, 231, .35) !important;
+}
+
+/* Etiqueta centrada, sin hueco de ícono. */
+.button, .button-solid, .hero .button,
+.order-actions a, .order-actions button, .btn-agregar,
+.menu-toggle, .leviatan-intro__skip {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  vertical-align: middle;
+  gap: 0 !important;
+  line-height: 1.15 !important;
+  white-space: normal;
+}
+.button span, .button-solid span, .order-actions a span,
+.order-actions button span, .btn-agregar span {
+  display: none !important;
+  width: 0 !important; margin: 0 !important; padding: 0 !important;
+}
+
+/* Placa metálica con puntas a ambos lados. */
+.button, .button-solid, .hero .button,
+.order-actions a, .order-actions button, .btn-agregar {
+  border-radius: 0 !important;
+  clip-path: polygon(0 50%, 10% 0, 90% 0, 100% 50%, 90% 100%, 10% 100%) !important;
+  min-height: 50px;
+  padding: 13px 34px !important;
+  box-sizing: border-box;
+  letter-spacing: .12em !important;
+  font-weight: 700 !important;
+}
+.hero .button-solid { min-width: 245px; }
+.order-actions a, .order-actions button, .btn-agregar {
+  min-height: 42px;
+  padding: 10px 26px !important;
+}
+@media (max-width: 700px) { .hero .button-solid { min-width: 220px; } }
+
+/* ---------- Menú ---------- */
+@media (min-width: 901px) {
+  .menu-toggle { display: none !important; }
+  .main-nav { display: flex !important; }
+}
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    text-align: center !important;
+    padding: 10px 18px !important;
+  }
+}
+
+/* ---------- Celeste metalizado en títulos ---------- */
+.hero h1 em, .hero h1 span, h1 em, h2 em, h3 em, .footer-motto em {
+  color: transparent !important;
+  background: linear-gradient(180deg, #f0ffff 0%, #a9f2f6 13%, #51c5d2 28%, #d7ffff 42%,
+    #42b8c8 57%, #a6edf2 72%, #287e8e 88%, #d9ffff 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,.16), 0 2px 5px rgba(0,0,0,.38), 0 0 18px rgba(74,205,219,.12) !important;
+  font-style: normal;
+}
+
+/* ---------- Footer (3 columnas; apilado en móvil) ---------- */
+.site-footer {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) !important;
+  align-items: center !important;
+  justify-content: stretch !important;
+  gap: 24px !important;
+  min-height: 170px !important;
+  padding: 34px 7vw !important;
+  background: #030607 !important;
+  border-top: 1px solid rgba(121,220,231,.22) !important;
+  text-align: initial !important;
+}
+.site-footer .footer-brand {
+  display: block !important;
+  color: #e8e4d8 !important;
+  font: 800 clamp(1.5rem, 2.8vw, 2.2rem) "Aldrich", sans-serif !important;
+  letter-spacing: .12em !important;
+  text-decoration: none !important;
+}
+.site-footer .footer-motto {
+  display: block !important;
+  margin: 0 !important;
+  text-align: center !important;
+  color: #d7d2c5 !important;
+  font: 700 clamp(.9rem, 1.4vw, 1.1rem)/1.5 "Cinzel", Georgia, serif !important;
+  letter-spacing: .06em !important;
+}
+.site-footer .footer-meta {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  gap: 7px !important;
+  color: #9ba5a2 !important;
+  font: 700 .72rem "Rajdhani", sans-serif !important;
+  letter-spacing: .1em !important;
+}
+.site-footer .footer-meta a { color: #79dce7 !important; text-decoration: none !important; }
+.site-footer .footer-meta a:hover { color: #fff !important; }
+@media (max-width: 640px) {
+  .site-footer { grid-template-columns: 1fr 1fr !important; gap: 22px 14px !important; padding: 30px 22px !important; }
+  .site-footer .footer-brand { align-self: end; }
+  .site-footer .footer-motto { text-align: right !important; }
+  .site-footer .footer-meta {
+    grid-column: 1 / -1;
+    align-items: flex-start !important;
+    padding-top: 16px;
+    border-top: 1px solid rgba(121,220,231,.16);
+  }
+}
+
+/* ---------- Botón flotante de WhatsApp (lo agrega js/site.js) ---------- */
+.wa-float {
+  position: fixed;
+  left: clamp(14px, 2vw, 28px);
+  bottom: clamp(14px, 2vw, 28px);
+  z-index: 9000;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: #0d2b22;
+  border: 1px solid rgba(80, 220, 160, .55);
+  border-radius: 999px;
+  color: #e6fff3;
+  font: 700 .82rem "Rajdhani", sans-serif;
+  letter-spacing: .1em;
+  text-decoration: none;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .5);
+}
+.wa-float:hover { border-color: #5fe3a8; box-shadow: 0 8px 28px rgba(0,0,0,.5), 0 0 22px rgba(80,220,160,.25); }
+.wa-float svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+@media (max-width: 520px) { .wa-float span { display: none; } .wa-float { padding: 14px; } }
+
+/* ---------- Accesibilidad ---------- */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--leviatan-ice);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition-duration: .01ms !important; }
+}
+
+/* ==========================================================
+   Animación al agregar al pedido (js/site.js)
+   ========================================================== */
+.lv-fly {
+  position: fixed; z-index: 99990; pointer-events: none;
+  background: #030708 center / contain no-repeat;
+  border: 1px solid var(--leviatan-ice); border-radius: 6px;
+  box-shadow: 0 0 22px rgba(121, 220, 231, .55), 0 10px 30px rgba(0, 0, 0, .6);
+}
+.lv-card-added { animation: lv-flash .95s ease-out; }
+@keyframes lv-flash {
+  0%   { box-shadow: 0 0 0 0 rgba(121, 220, 231, .75); border-color: var(--leviatan-ice); }
+  60%  { box-shadow: 0 0 0 10px rgba(121, 220, 231, 0); border-color: var(--leviatan-ice); }
+  100% { box-shadow: 0 0 0 0 rgba(121, 220, 231, 0); }
+}
+.lv-toast {
+  position: fixed; left: 50%; bottom: 26px; z-index: 9500;
+  display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 28px);
+  padding: 13px 18px; background: #0b2026; border: 1px solid rgba(121, 220, 231, .7);
+  color: #e9f7f7; font: 700 .9rem "Rajdhani", sans-serif; letter-spacing: .06em;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .6), 0 0 26px rgba(71, 194, 207, .2);
+  transform: translate(-50%, 24px); opacity: 0; pointer-events: none;
+  transition: transform .3s cubic-bezier(.2, .9, .3, 1.2), opacity .25s;
+}
+.lv-toast.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+.lv-toast__check {
+  display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px;
+  border-radius: 50%; background: var(--leviatan-ice); color: #02181c; font-size: 1rem;
+}
+.lv-toast__msg { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lv-toast__link { flex: none; color: var(--leviatan-ice); text-decoration: none; border-bottom: 1px solid currentColor; }
+@media (max-width: 520px) { .lv-toast { bottom: 84px; } }
+
+/* ==========================================================
+   Promo para cabrerenses
+   ========================================================== */
+body.lv-promo-open { overflow: hidden; }
+.lv-promo {
+  position: fixed; inset: 0; z-index: 99998; display: grid; place-items: center; padding: 20px;
+  background: rgba(0, 3, 5, .84); backdrop-filter: blur(6px);
+  opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s;
+}
+.lv-promo.is-in { opacity: 1; visibility: visible; }
+.lv-promo__box {
+  position: relative; width: min(100%, 680px); max-height: calc(100svh - 40px); overflow: auto;
+  padding: clamp(30px, 6vw, 56px);
+  background: radial-gradient(ellipse at 80% 0%, rgba(30, 110, 124, .35), transparent 55%), #050c0f;
+  border: 1px solid rgba(121, 220, 231, .6);
+  box-shadow: 0 30px 100px rgba(0, 0, 0, .7), 0 0 60px rgba(49, 164, 179, .16);
+  transform: translateY(18px) scale(.97); transition: transform .35s cubic-bezier(.2, .9, .3, 1.1);
+}
+.lv-promo.is-in .lv-promo__box { transform: none; }
+.lv-promo__close {
+  position: absolute; top: 10px; right: 14px; width: 42px; height: 42px;
+  border: 0; background: none; color: #cfe3e5; font-size: 2rem; line-height: 1; cursor: pointer;
+}
+.lv-promo__close:hover { color: var(--leviatan-ice); }
+.lv-promo__kicker { margin: 0 0 14px; color: var(--leviatan-ice); font: 700 .85rem "Rajdhani", sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+.lv-promo__box h2 { margin: 0 0 18px; font-size: clamp(2.1rem, 6.4vw, 3.8rem) !important; line-height: 1.04 !important; text-transform: uppercase; }
+.lv-promo__text { margin: 0 0 14px; color: #dfe8e6; font-size: 1.15rem !important; line-height: 1.6 !important; }
+.lv-promo__detail { margin: 0 0 14px; padding: 14px 16px; border-left: 3px solid var(--leviatan-ice); background: rgba(121, 220, 231, .07); color: #f0ffff; font-size: 1.05rem !important; font-weight: 600; }
+.lv-promo__note { margin: 0 0 26px; color: #8da5a8; font: 700 .85rem "Rajdhani", sans-serif !important; letter-spacing: .14em; text-transform: uppercase; }
+.lv-promo__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; }
+.lv-promo__link { color: var(--leviatan-ice); font: 700 .88rem "Rajdhani", sans-serif; letter-spacing: .14em; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 3px; }
+.lv-promo__link:hover { color: #fff; }
+
+/* Promo: botón secundario */
+button.lv-promo__link { background: none; border: 0; border-bottom: 1px solid currentColor; padding: 0 0 3px; cursor: pointer; }
+.lv-promo__actions .button { min-width: 0; }
