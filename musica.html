@@ -4,34 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#020405">
-<title>Música — Leviatán</title>
-<meta name="description" content="Catálogo de música de Leviatán. Buscá discos por artista, álbum o sello y armá tu pedido. Envíos a todo el país.">
+<title>Objetos — Leviatán</title>
+<meta name="description" content="Figuras y objetos coleccionables de Leviatán. Buscá personajes y consultá precios y disponibilidad. Envíos a todo el país.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://tiendaleviatan.com/musica.html">
+<link rel="canonical" href="https://tiendaleviatan.com/figuras.html">
 <link rel="icon" href="img/favicon.ico">
-
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Leviatán">
-<meta property="og:title" content="Música — Leviatán">
-<meta property="og:description" content="Discos originales, música pesada y piezas para coleccionistas. Envíos a todo el país.">
-<meta property="og:url" content="https://tiendaleviatan.com/musica.html">
+<meta property="og:title" content="Objetos — Leviatán">
+<meta property="og:description" content="Figuras y piezas coleccionables. Consultá precio y disponibilidad en Leviatán.">
+<meta property="og:url" content="https://tiendaleviatan.com/figuras.html">
 <meta property="og:image" content="https://tiendaleviatan.com/img/og-leviatan.jpg">
 <meta property="og:locale" content="es_AR">
 <meta name="twitter:card" content="summary_large_image">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Cinzel:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Exo+2:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
-
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="css/leviatan-base.css">
 <link rel="stylesheet" href="css/catalogo.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<style>
+/* La página de Objetos comparte la grilla y las tarjetas del catálogo de Música. */
+.lv-catalog #resultados .object-card__art {
+  display:flex; align-items:center; justify-content:center;
+  width:100%; aspect-ratio:1/1; overflow:hidden; padding:16px;
+  border-bottom:1px solid var(--lv-line);
+  background:radial-gradient(ellipse at 50% 44%,#17262b 0%,#071014 66%,#030708 100%);
+}
+.lv-catalog #resultados .object-card__art img {
+  display:block; width:100%; height:100%; max-width:100%; max-height:100%;
+  aspect-ratio:auto; object-fit:contain; object-position:center center;
+  padding:0; border:0; background:transparent;
+  transform:translateY(-15%) scale(1.08);
+}
+.lv-catalog #resultados .card-body { min-height:205px; }
+.lv-catalog #resultados .card-body .object-card__name { margin-bottom:3px; }
+.lv-catalog #resultados .card-body .object-card__identity { margin-bottom:8px; }
+.lv-catalog #resultados .card-body .precio-slot { min-height:38px; display:flex; align-items:flex-start; margin:8px 0 12px; }
+.lv-catalog #resultados .card-body .btn-agregar-catalogo { margin-top:auto; margin-bottom:9px; }
+.lv-catalog #resultados .card-body .btn-whatsapp { margin:0; }
+.lv-catalog #resultados .object-card[hidden] { display:none !important; }
+.lv-catalog #resultados .objects-empty { grid-column:1 / -1; padding:40px 20px; border:1px dashed var(--lv-line); color:var(--lv-muted); text-align:center; }
+@media(max-width:640px) {
+  .lv-catalog #resultados .object-card__art { padding:11px; }
+  .lv-catalog #resultados .object-card__art img { transform:translateY(-12%) scale(1.05); }
+  .lv-catalog #resultados .card-body { min-height:190px; }
+}
+</style>
 </head>
-
-<body data-catalogo="musica">
+<body data-catalogo="objetos">
 <div class="grain" aria-hidden="true"></div>
-
 <header class="site-header">
   <a class="wordmark" href="index.html" aria-label="Leviatán, inicio">
     <span class="wordmark-mark">L</span>
@@ -39,48 +62,282 @@
   </a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">MENÚ</button>
   <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
-    <a href="musica.html" aria-current="page">Música</a>
+    <a href="musica.html">Música</a>
     <a href="comics.html">Cómics</a>
     <a href="libros.html">Libros</a>
-    <a href="figuras.html">Objetos</a>
+    <a href="figuras.html" aria-current="page">Objetos</a>
     <a href="agenda.html">Agenda</a>
     <a href="noticias.html">Noticias</a>
     <a href="index.html#comanda">Mi pedido</a>
     <a href="contacto.html" class="nav-contact">Contacto</a>
   </nav>
 </header>
-
 <main>
-  <section class="lv-catalog" id="catalogo" aria-labelledby="music-title">
-
+  <section class="lv-catalog" id="catalogo" aria-labelledby="objects-title">
     <div class="lv-catalog-heading">
       <div>
-        <p class="eyebrow"><span class="eyebrow-line"></span> LA BATEA · MÚSICA</p>
-        <h1 id="music-title">DISCOS <em>QUE IMPORTAN.</em></h1>
+        <p class="eyebrow"><span class="eyebrow-line"></span> EL GABINETE · OBJETOS</p>
+        <h1 id="objects-title">FIGURAS <em>CON HISTORIA.</em></h1>
       </div>
-      <p>Buscá por artista, álbum o sello. Sumá los discos a tu pedido o consultá disponibilidad por WhatsApp. Confirmamos stock y estado antes de cobrar.</p>
+      <p>Buscá por personaje o identidad. Sumá las figuras a tu pedido o consultá disponibilidad por WhatsApp. Confirmamos stock y estado antes de cobrar.</p>
     </div>
-
     <div class="lv-search-panel">
       <div class="lv-search-meta">
         <span>Buscar en el catálogo</span>
-        <span>Artista · Álbum · Sello</span>
+        <span>Personaje · Identidad</span>
       </div>
       <label class="lv-search" for="buscador">
         <span class="lv-search-icon" aria-hidden="true">⌕</span>
-        <input id="buscador" type="search" placeholder="Buscar artista, álbum o sello..." autocomplete="off" aria-label="Buscar discos por artista, álbum o sello">
+        <input id="buscador" type="search" placeholder="Buscar personaje o identidad..." autocomplete="off" aria-label="Buscar figuras por personaje o identidad">
       </label>
     </div>
-
     <div class="lv-results-label">
-      <span>Catálogo de música</span>
-      <span>Envíos a todo el país</span>
+      <span id="objetos-cantidad">Catálogo de objetos · 14 figuras</span>
+      <span>Consultas por WhatsApp</span>
     </div>
-
-    <div id="resultados" aria-live="polite"></div>
+    <div id="resultados" aria-live="polite">
+      <article class="card object-card" data-search="Aquaman Arthur Curry">
+        <div class="object-card__art">
+          <img src="img/figuras/Aquaman%20-%20Arthur%20Curry.webp" alt="Aquaman — Arthur Curry" loading="lazy" decoding="async"
+               onerror="this.onerror=null;this.src='img/sin-portada.png'">
+        </div>
+        <div class="card-body">
+          <h3>FIGURA COLECCIONABLE</h3>
+          <p class="object-card__name"><strong>Aquaman</strong></p>
+          <p class="object-card__identity">Arthur Curry</p>
+          <div class="precio-slot"><span class="precio-consultar">Precio a consultar</span></div>
+          <button type="button" class="btn-agregar-catalogo"
+              data-agregar="objeto-aquaman-arthur-curry" data-tipo="OBJETO"
+              data-titulo="Aquaman" data-modelo="Arthur Curry"
+              data-precio="0">AGREGAR A LA COMANDA</button>
+          <a class="btn-whatsapp" href="https://wa.me/5493584283858?text=Hola%21%20Te%20consulto%20por%20esta%20figura%3A%0AAquaman%20%E2%80%94%20Arthur%20Curry%0A%C2%BFMe%20confirm%C3%A1s%20precio%20y%20disponibilidad%3F" target="_blank" rel="noopener">CONSULTAR POR WHATSAPP ↗</a>
+        </div>
+      </article>
+      <article class="card object-card" data-search="Blue Beetle Ted Kord">
+        <div class="object-card__art">
+          <img src="img/figuras/Blue%20Beetle%20-%20Ted%20Kord.webp" alt="Blue Beetle — Ted Kord" loading="lazy" decoding="async"
+               onerror="this.onerror=null;this.src='img/sin-portada.png'">
+        </div>
+        <div class="card-body">
+          <h3>FIGURA COLECCIONABLE</h3>
+          <p class="object-card__name"><strong>Blue Beetle</strong></p>
+          <p class="object-card__identity">Ted Kord</p>
+          <div class="precio-slot"><span class="precio-consultar">Precio a consultar</span></div>
+          <button type="button" class="btn-agregar-catalogo"
+              data-agregar="objeto-blue-beetle-ted-kord" data-tipo="OBJETO"
+              data-titulo="Blue Beetle" data-modelo="Ted Kord"
+              data-precio="0">AGREGAR A LA COMANDA</button>
+          <a class="btn-whatsapp" href="https://wa.me/5493584283858?text=Hola%21%20Te%20consulto%20por%20esta%20figura%3A%0ABlue%20Beetle%20%E2%80%94%20Ted%20Kord%0A%C2%BFMe%20confirm%C3%A1s%20precio%20y%20disponibilidad%3F" target="_blank" rel="noopener">CONSULTAR POR WHATSAPP ↗</a>
+        </div>
+      </article>
+      <article class="card object-card" data-search="Booster Gold Michael Carter">
+        <div class="object-card__art">
+          <img src="img/figuras/Booster%20Gold%20-%20Michael%20Carter.webp" alt="Booster Gold — Michael Carter" loading="lazy" decoding="async"
+               onerror="this.onerror=null;this.src='img/sin-portada.png'">
+        </div>
+        <div class="card-body">
+          <h3>FIGURA COLECCIONABLE</h3>
+          <p class="object-card__name"><strong>Booster Gold</strong></p>
+          <p class="object-card__identity">Michael Carter</p>
+          <div class="precio-slot"><span class="precio-consultar">Precio a consultar</span></div>
+          <button type="button" class="btn-agregar-catalogo"
+              data-agregar="objeto-booster-gold-michael-carter" data-tipo="OBJETO"
+              data-titulo="Booster Gold" data-modelo="Michael Carter"
+              data-precio="0">AGREGAR A LA COMANDA</button>
+          <a class="btn-whatsapp" href="https://wa.me/5493584283858?text=Hola%21%20Te%20consulto%20por%20esta%20figura%3A%0ABooster%20Gold%20%E2%80%94%20Michael%20Carter%0A%C2%BFMe%20confirm%C3%A1s%20precio%20y%20disponibilidad%3F" target="_blank" rel="noopener">CONSULTAR POR WHATSAPP ↗</a>
+        </div>
+      </article>
+      <article class="card object-card" data-search="Green Arrow Oliver Queen">
+        <div class="object-card__art">
+          <img src="img/figuras/Green%20Arrow%20-%20Oliver%20Queen.webp" alt="Green Arrow — Oliver Queen" loading="lazy" decoding="async"
+               onerror="this.onerror=null;this.src='img/sin-portada.png'">
+        </div>
+        <div class="card-body">
+          <h3>FIGURA COLECCIONABLE</h3>
+          <p class="object-card__name"><strong>Green Arrow</strong></p>
+          <p class="object-card__identity">Oliver Queen</p>
+          <div class="precio-slot"><span class="precio-consultar">Precio a consultar</span></div>
+          <button type="button" class="btn-agregar-catalogo"
+              data-agregar="objeto-green-arrow-oliver-queen" data-tipo="OBJETO"
+              data-titulo="Green Arrow" data-modelo="Oliver Queen"
+              data-precio="0">AGREGAR A LA COMANDA</button>
+          <a class="btn-whatsapp" href="https://wa.me/5493584283858?text=Hola%21%20Te%20consulto%20por%20esta%20figura%3A%0AGreen%20Arrow%20%E2%80%94%20Oliver%20Queen%0A%C2%BFMe%20confirm%C3%A1s%20precio%20y%20disponibilidad%3F" target="_blank" rel="noopener">CONSULTAR POR WHATSAPP ↗</a>
+        </div>
+      </article>
+      <article class="card object-card" data-search="Green Lantern Guy Gardner">
+        <div class="object-card__art">
+          <img src="img/figuras/Green%20Lantern%20-%20Guy%20Gardner.webp" alt="Green Lantern — Guy Gardner" loading="lazy" decoding="async"
+               onerror="this.onerror=null;this.src='img/sin-portada.png'">
+        </div>
+        <div class="card-body">
+          <h3>FIGURA COLECCIONABLE</h3>
+          <p class="object-card__name"><strong>Green Lantern</strong></p>
+          <p class="object-card__identity">Guy Gardner</p>
+          <div class="precio-slot"><span class="precio-consultar">Precio a consultar</span></div>
+          <button type="button" class="btn-agregar-catalogo"
+              data-agregar="objeto-green-lantern-guy-gardner" data-tipo="OBJETO"
+              data-titulo="Green Lantern" data-modelo="Guy Gardner"
+              data-precio="0">AGREGAR A LA COMANDA</button>
+          <a class="btn-whatsapp" href="https://wa.me/5493584283858?text=Hola%21%20Te%20consulto%20por%20esta%20figura%3A%0AGreen%20Lantern%20%E2%80%94%20Guy%20Gardner%0A%C2%BFMe%20confirm%C3%A1s%20precio%20y%20disponibilidad%3F" target="_blank" rel="noopener">CONSULTAR POR WHATSAPP ↗</a>
+        </div>
+      </article>
+      <article class="card object-card" data-search="Green Lantern Hal Jordan">
+        <div class="object-card__art">
+          <img src="img/figuras/Green%20Lantern%20-%20Hal%20Jordan.webp" alt="Green Lantern — Hal Jordan" loading="lazy" decoding="async"
+               onerror="this.onerror=null;this.src='img/sin-portada.png'">
+        </div>
+        <div class="card-body">
+          <h3>FIGURA COLECCIONABLE</h3>
+          <p class="object-card__name"><strong>Green Lantern</strong></p>
+          <p class="object-card__identity">Hal Jordan</p>
+          <div class="precio-slot"><span class="precio-consultar">Precio a consultar</span></div>
+          <button type="button" class="btn-agregar-catalogo"
+              data-agregar="objeto-green-lantern-hal-jordan" data-tipo="OBJETO"
+              data-titulo="Green Lantern" data-modelo="Hal Jordan"
+              data-precio="0">AGREGAR A LA COMANDA</button>
+          <a class="btn-whatsapp" href="https://wa.me/5493584283858?text=Hola%21%20Te%20consulto%20por%20esta%20figura%3A%0AGreen%20Lantern%20%E2%80%94%20Hal%20Jordan%0A%C2%BFMe%20confirm%C3%A1s%20precio%20y%20disponibilidad%3F" target="_blank" rel="noopener">CONSULTAR POR WHATSAPP ↗</a>
+        </div>
+      </article>
+      <article class="card object-card" data-search="Hawkman Carter Hall">
+        <div class="object-card__art">
+          <img src="img/figuras/Hawkman%20-%20Carter%20Hall.webp" alt="Hawkman — Carter Hall" loading="lazy" decoding="async"
+               onerror="this.onerror=null;this.src='img/sin-portada.png'">
+        </div>
+        <div class="card-body">
+          <h3>FIGURA COLECCIONABLE</h3>
+          <p class="object-card__name"><strong>Hawkman</strong></p>
+          <p class="object-card__identity">Carter Hall</p>
+          <div class="precio-slot"><span class="precio-consultar">Precio a consultar</span></div>
+          <button type="button" class="btn-agregar-catalogo"
+              data-agregar="objeto-hawkman-carter-hall" data-tipo="OBJETO"
+              data-titulo="Hawkman" data-modelo="Carter Hall"
+              data-precio="0">AGREGAR A LA COMANDA</button>
+          <a class="btn-whatsapp" href="https://wa.me/5493584283858?text=Hola%21%20Te%20consulto%20por%20esta%20figura%3A%0AHawkman%20%E2%80%94%20Carter%20Hall%0A%C2%BFMe%20confirm%C3%A1s%20precio%20y%20disponibilidad%3F" target="_blank" rel="noopener">CONSULTAR POR WHATSAPP ↗</a>
+        </div>
+      </article>
+      <article class="card object-card" data-search="Martian Manhunter John Jones">
+        <div class="object-card__art">
+          <img src="img/figuras/Martian%20Manhunter%20-%20John%20Jones.webp" alt="Martian Manhunter — John Jones" loading="lazy" decoding="async"
+               onerror="this.onerror=null;this.src='img/sin-portada.png'">
+        </div>
+        <div class="card-body">
+          <h3>FIGURA COLECCIONABLE</h3>
+          <p class="object-card__name"><strong>Martian Manhunter</strong></p>
+          <p class="object-card__identity">John Jones</p>
+          <div class="precio-slot"><span class="precio-consultar">Precio a consultar</span></div>
+          <button type="button" class="btn-agregar-catalogo"
+              data-agregar="objeto-martian-manhunter-john-jones" data-tipo="OBJETO"
+              data-titulo="Martian Manhunter" data-modelo="John Jones"
+              data-precio="0">AGREGAR A LA COMANDA</button>
+          <a class="btn-whatsapp" href="https://wa.me/5493584283858?text=Hola%21%20Te%20consulto%20por%20esta%20figura%3A%0AMartian%20Manhunter%20%E2%80%94%20John%20Jones%0A%C2%BFMe%20confirm%C3%A1s%20precio%20y%20disponibilidad%3F" target="_blank" rel="noopener">CONSULTAR POR WHATSAPP ↗</a>
+        </div>
+      </article>
+      <article class="card object-card" data-search="Mr. Miracle Scott Free">
+        <div class="object-card__art">
+          <img src="img/figuras/Mr.%20Miracle%20-%20Scott%20Free.webp" alt="Mr. Miracle — Scott Free" loading="lazy" decoding="async"
+               onerror="this.onerror=null;this.src='img/sin-portada.png'">
+        </div>
+        <div class="card-body">
+          <h3>FIGURA COLECCIONABLE</h3>
+          <p class="object-card__name"><strong>Mr. Miracle</strong></p>
+          <p class="object-card__identity">Scott Free</p>
+          <div class="precio-slot"><span class="precio-consultar">Precio a consultar</span></div>
+          <button type="button" class="btn-agregar-catalogo"
+              data-agregar="objeto-mr-miracle-scott-free" data-tipo="OBJETO"
+              data-titulo="Mr. Miracle" data-modelo="Scott Free"
+              data-precio="0">AGREGAR A LA COMANDA</button>
+          <a class="btn-whatsapp" href="https://wa.me/5493584283858?text=Hola%21%20Te%20consulto%20por%20esta%20figura%3A%0AMr.%20Miracle%20%E2%80%94%20Scott%20Free%0A%C2%BFMe%20confirm%C3%A1s%20precio%20y%20disponibilidad%3F" target="_blank" rel="noopener">CONSULTAR POR WHATSAPP ↗</a>
+        </div>
+      </article>
+      <article class="card object-card" data-search="Nightwing Dick Grayson">
+        <div class="object-card__art">
+          <img src="img/figuras/Nightwing%20-%20Dick%20Grayson.webp" alt="Nightwing — Dick Grayson" loading="lazy" decoding="async"
+               onerror="this.onerror=null;this.src='img/sin-portada.png'">
+        </div>
+        <div class="card-body">
+          <h3>FIGURA COLECCIONABLE</h3>
+          <p class="object-card__name"><strong>Nightwing</strong></p>
+          <p class="object-card__identity">Dick Grayson</p>
+          <div class="precio-slot"><span class="precio-consultar">Precio a consultar</span></div>
+          <button type="button" class="btn-agregar-catalogo"
+              data-agregar="objeto-nightwing-dick-grayson" data-tipo="OBJETO"
+              data-titulo="Nightwing" data-modelo="Dick Grayson"
+              data-precio="0">AGREGAR A LA COMANDA</button>
+          <a class="btn-whatsapp" href="https://wa.me/5493584283858?text=Hola%21%20Te%20consulto%20por%20esta%20figura%3A%0ANightwing%20%E2%80%94%20Dick%20Grayson%0A%C2%BFMe%20confirm%C3%A1s%20precio%20y%20disponibilidad%3F" target="_blank" rel="noopener">CONSULTAR POR WHATSAPP ↗</a>
+        </div>
+      </article>
+      <article class="card object-card" data-search="Red Arrow Roy Harper">
+        <div class="object-card__art">
+          <img src="img/figuras/Red%20Arrow%20-%20Roy%20Harper.webp" alt="Red Arrow — Roy Harper" loading="lazy" decoding="async"
+               onerror="this.onerror=null;this.src='img/sin-portada.png'">
+        </div>
+        <div class="card-body">
+          <h3>FIGURA COLECCIONABLE</h3>
+          <p class="object-card__name"><strong>Red Arrow</strong></p>
+          <p class="object-card__identity">Roy Harper</p>
+          <div class="precio-slot"><span class="precio-consultar">Precio a consultar</span></div>
+          <button type="button" class="btn-agregar-catalogo"
+              data-agregar="objeto-red-arrow-roy-harper" data-tipo="OBJETO"
+              data-titulo="Red Arrow" data-modelo="Roy Harper"
+              data-precio="0">AGREGAR A LA COMANDA</button>
+          <a class="btn-whatsapp" href="https://wa.me/5493584283858?text=Hola%21%20Te%20consulto%20por%20esta%20figura%3A%0ARed%20Arrow%20%E2%80%94%20Roy%20Harper%0A%C2%BFMe%20confirm%C3%A1s%20precio%20y%20disponibilidad%3F" target="_blank" rel="noopener">CONSULTAR POR WHATSAPP ↗</a>
+        </div>
+      </article>
+      <article class="card object-card" data-search="Shazam Billy Batson">
+        <div class="object-card__art">
+          <img src="img/figuras/Shazam%20-%20Billy%20Batson.webp" alt="Shazam — Billy Batson" loading="lazy" decoding="async"
+               onerror="this.onerror=null;this.src='img/sin-portada.png'">
+        </div>
+        <div class="card-body">
+          <h3>FIGURA COLECCIONABLE</h3>
+          <p class="object-card__name"><strong>Shazam</strong></p>
+          <p class="object-card__identity">Billy Batson</p>
+          <div class="precio-slot"><span class="precio-consultar">Precio a consultar</span></div>
+          <button type="button" class="btn-agregar-catalogo"
+              data-agregar="objeto-shazam-billy-batson" data-tipo="OBJETO"
+              data-titulo="Shazam" data-modelo="Billy Batson"
+              data-precio="0">AGREGAR A LA COMANDA</button>
+          <a class="btn-whatsapp" href="https://wa.me/5493584283858?text=Hola%21%20Te%20consulto%20por%20esta%20figura%3A%0AShazam%20%E2%80%94%20Billy%20Batson%0A%C2%BFMe%20confirm%C3%A1s%20precio%20y%20disponibilidad%3F" target="_blank" rel="noopener">CONSULTAR POR WHATSAPP ↗</a>
+        </div>
+      </article>
+      <article class="card object-card" data-search="The Huntress Helena Bertinelli">
+        <div class="object-card__art">
+          <img src="img/figuras/The%20Huntress%20-%20Helena%20Bertinelli.webp" alt="The Huntress — Helena Bertinelli" loading="lazy" decoding="async"
+               onerror="this.onerror=null;this.src='img/sin-portada.png'">
+        </div>
+        <div class="card-body">
+          <h3>FIGURA COLECCIONABLE</h3>
+          <p class="object-card__name"><strong>The Huntress</strong></p>
+          <p class="object-card__identity">Helena Bertinelli</p>
+          <div class="precio-slot"><span class="precio-consultar">Precio a consultar</span></div>
+          <button type="button" class="btn-agregar-catalogo"
+              data-agregar="objeto-the-huntress-helena-bertinelli" data-tipo="OBJETO"
+              data-titulo="The Huntress" data-modelo="Helena Bertinelli"
+              data-precio="0">AGREGAR A LA COMANDA</button>
+          <a class="btn-whatsapp" href="https://wa.me/5493584283858?text=Hola%21%20Te%20consulto%20por%20esta%20figura%3A%0AThe%20Huntress%20%E2%80%94%20Helena%20Bertinelli%0A%C2%BFMe%20confirm%C3%A1s%20precio%20y%20disponibilidad%3F" target="_blank" rel="noopener">CONSULTAR POR WHATSAPP ↗</a>
+        </div>
+      </article>
+      <article class="card object-card" data-search="The Witcher Geralt de Rivia">
+        <div class="object-card__art">
+          <img src="img/figuras/The%20Witcher%20-%20Geralt%20de%20Rivia.webp" alt="The Witcher — Geralt de Rivia" loading="lazy" decoding="async"
+               onerror="this.onerror=null;this.src='img/sin-portada.png'">
+        </div>
+        <div class="card-body">
+          <h3>FIGURA COLECCIONABLE</h3>
+          <p class="object-card__name"><strong>The Witcher</strong></p>
+          <p class="object-card__identity">Geralt de Rivia</p>
+          <div class="precio-slot"><span class="precio-consultar">Precio a consultar</span></div>
+          <button type="button" class="btn-agregar-catalogo"
+              data-agregar="objeto-the-witcher-geralt-de-rivia" data-tipo="OBJETO"
+              data-titulo="The Witcher" data-modelo="Geralt de Rivia"
+              data-precio="0">AGREGAR A LA COMANDA</button>
+          <a class="btn-whatsapp" href="https://wa.me/5493584283858?text=Hola%21%20Te%20consulto%20por%20esta%20figura%3A%0AThe%20Witcher%20%E2%80%94%20Geralt%20de%20Rivia%0A%C2%BFMe%20confirm%C3%A1s%20precio%20y%20disponibilidad%3F" target="_blank" rel="noopener">CONSULTAR POR WHATSAPP ↗</a>
+        </div>
+      </article>
+      <div class="objects-empty" id="objetos-sin-resultados" hidden>No encontramos figuras con ese nombre. Probá con otra búsqueda.</div>
+    </div>
   </section>
 </main>
-
 <footer class="site-footer" id="pie">
   <a class="footer-brand" href="index.html" aria-label="Tienda Leviatán, volver al inicio">LEVIATÁN</a>
   <p class="footer-motto">DISCOS · CÓMICS · LIBROS<br><em>OBJETOS CON HISTORIA</em></p>
@@ -91,9 +348,174 @@
     <span>© 2026 TIENDA LEVIATÁN</span>
   </div>
 </footer>
-
 <script src="js/site.js"></script>
-<script src="js/catalogo.js"></script>
+<script>
+(() => {
+  const URL_FIGURAS = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR_LPxA_j_r4zr2_LJAlf03uqkXrW2uj1dZE-diFxU8TD0ta0uh5_CFFoZdmbPVdCAJfg6dOfyjWVgt/pub?gid=1455449581&single=true&output=csv';
+  const WHATSAPP_NUMERO = '5493584283858';
+  const buscador = document.getElementById('buscador');
+  const tarjetas = Array.from(document.querySelectorAll('#resultados .object-card'));
+  const contador = document.getElementById('objetos-cantidad');
+  const vacio = document.getElementById('objetos-sin-resultados');
+
+  const normalizar = texto => String(texto || '').toLowerCase().normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+
+  function filtrar() {
+    const terminos = normalizar(buscador.value).split(' ').filter(Boolean);
+    let visibles = 0;
+    tarjetas.forEach(tarjeta => {
+      const texto = normalizar(tarjeta.dataset.search);
+      const coincide = terminos.every(t => texto.includes(t));
+      tarjeta.hidden = !coincide;
+      if (coincide) visibles++;
+    });
+    const prefijo = contador.dataset.precioEstado || '';
+    contador.textContent = terminos.length
+      ? `${visibles} de ${tarjetas.length} figuras${prefijo ? ' · ' + prefijo : ''}`
+      : `Catálogo de objetos · ${tarjetas.length} figuras${prefijo ? ' · ' + prefijo : ''}`;
+    vacio.hidden = visibles !== 0;
+  }
+
+  function parsearPrecio(valor) {
+    if (valor === null || valor === undefined) return null;
+    let texto = String(valor).trim();
+    if (!texto) return null;
+    texto = texto.replace(/[^0-9,.-]/g, '');
+    if (!texto) return null;
+    if (texto.includes(',') && texto.includes('.')) {
+      if (texto.lastIndexOf(',') > texto.lastIndexOf('.')) texto = texto.replace(/\./g, '').replace(',', '.');
+      else texto = texto.replace(/,/g, '');
+    } else if (texto.includes(',')) {
+      const partes = texto.split(',');
+      texto = partes.length === 2 && partes[1].length === 3 ? partes.join('') : texto.replace(',', '.');
+    } else if ((texto.match(/\./g) || []).length > 1) {
+      texto = texto.replace(/\./g, '');
+    } else if (/^-?\d{1,3}\.\d{3}$/.test(texto)) {
+      texto = texto.replace('.', '');
+    }
+    const numero = Number(texto);
+    return Number.isFinite(numero) && numero > 0 ? numero : null;
+  }
+
+  const formatearPrecio = valor => new Intl.NumberFormat('es-AR', {
+    style: 'currency', currency: 'ARS', maximumFractionDigits: 0
+  }).format(valor);
+
+  function columnaPrecio(encabezados) {
+    const normalizados = encabezados.map(nombre => ({
+      original: nombre,
+      normal: normalizar(nombre)
+    }));
+    const validos = normalizados.filter(x =>
+      /(precio|importe|monto|valor|price|venta)/.test(x.normal) &&
+      !/(costo|coste|compra|mayorista|proveedor|stock|descuento)/.test(x.normal)
+    );
+    const prioridad = [
+      x => /precio.*(venta|final|publico|lista)/.test(x.normal),
+      x => /^precio$/.test(x.normal),
+      x => /^(venta|importe|monto|valor|price)$/.test(x.normal),
+      x => x.normal.includes('precio')
+    ];
+    for (const elegir of prioridad) {
+      const encontrado = validos.find(elegir);
+      if (encontrado) return encontrado.original;
+    }
+    return null;
+  }
+
+  function textoFila(fila) {
+    return normalizar(Object.values(fila).filter(v => v !== null && v !== undefined).join(' '));
+  }
+
+  function encontrarFila(tarjeta, filas) {
+    const nombre = normalizar(tarjeta.querySelector('.object-card__name')?.innerText || '');
+    const identidad = normalizar(tarjeta.querySelector('.object-card__identity')?.innerText || '');
+    const palabrasNombre = nombre.split(' ').filter(t => t.length > 2);
+    const palabrasIdentidad = identidad.split(' ').filter(t => t.length > 2);
+    const analizadas = filas.map(fila => ({ fila, contenido: textoFila(fila) }));
+    const porNombre = analizadas.filter(x => palabrasNombre.some(p => x.contenido.includes(p)));
+    const porIdentidad = analizadas.filter(x => palabrasIdentidad.length && palabrasIdentidad.every(p => x.contenido.includes(p)));
+    const combinadas = porNombre.filter(x => porIdentidad.includes(x));
+
+    // Si el nombre aparece una sola vez, alcanza para vincularlo. Cuando hay
+    // duplicados (como Green Lantern), la identidad decide cuál corresponde.
+    if (combinadas.length === 1) return combinadas[0].fila;
+    if (combinadas.length > 1) return null;
+    if (porNombre.length === 1) return porNombre[0].fila;
+    if (porNombre.length > 1) return null;
+    if (porIdentidad.length === 1) return porIdentidad[0].fila;
+    return null;
+  }
+
+  function actualizarTarjeta(tarjeta, precio) {
+    const slot = tarjeta.querySelector('.precio-slot');
+    const boton = tarjeta.querySelector('[data-agregar]');
+    const whatsapp = tarjeta.querySelector('.btn-whatsapp');
+    const nombre = tarjeta.querySelector('.object-card__name')?.innerText.trim() || '';
+    const identidad = tarjeta.querySelector('.object-card__identity')?.innerText.trim() || '';
+
+    if (precio !== null) {
+      if (slot) slot.innerHTML = `<div class="precio">${formatearPrecio(precio)}</div>`;
+      if (boton) boton.dataset.precio = String(precio);
+    } else {
+      if (slot) slot.innerHTML = '<span class="precio-consultar">Precio a consultar</span>';
+      if (boton) boton.dataset.precio = '0';
+    }
+
+    const mensaje = `Hola! Te consulto por esta figura:\n${nombre} — ${identidad}` +
+      (precio !== null ? `\nPrecio: ${formatearPrecio(precio)}` : '') +
+      '\n¿Me confirmás disponibilidad?';
+    if (whatsapp) whatsapp.href = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`;
+  }
+
+  function cargarPrecios() {
+    if (!window.Papa) {
+      contador.dataset.precioEstado = 'precios a consultar';
+      filtrar();
+      return;
+    }
+    contador.dataset.precioEstado = 'leyendo precios…';
+    filtrar();
+    Papa.parse(URL_FIGURAS, {
+      download: true,
+      header: true,
+      skipEmptyLines: true,
+      complete: resultado => {
+        const filas = (resultado.data || []).filter(fila =>
+          Object.values(fila).some(valor => String(valor || '').trim())
+        );
+        if (!filas.length) {
+          contador.dataset.precioEstado = 'precios a consultar';
+          filtrar();
+          return;
+        }
+
+        const encabezados = Object.keys(filas[0] || {});
+        const campoPrecio = columnaPrecio(encabezados);
+        let cargados = 0;
+        tarjetas.forEach(tarjeta => {
+          const fila = encontrarFila(tarjeta, filas);
+          const precio = fila && campoPrecio ? parsearPrecio(fila[campoPrecio]) : null;
+          actualizarTarjeta(tarjeta, precio);
+          if (precio !== null) cargados++;
+        });
+
+        contador.dataset.precioEstado = `${cargados} precios cargados`;
+        filtrar();
+      },
+      error: error => {
+        console.error('No se pudo leer la lista de precios de figuras:', error);
+        contador.dataset.precioEstado = 'precios a consultar';
+        filtrar();
+      }
+    });
+  }
+
+  buscador.addEventListener('input', filtrar);
+  cargarPrecios();
+})();
+</script>
 <script src="js/carrito.js"></script>
 </body>
 </html>
