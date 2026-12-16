@@ -293,3 +293,7 @@ body.lv-promo-open { overflow: hidden; }
 /* Promo: botón secundario */
 button.lv-promo__link { background: none; border: 0; border-bottom: 1px solid currentColor; padding: 0 0 3px; cursor: pointer; }
 .lv-promo__actions .button { min-width: 0; }
+
+/* ---------- Etiquetas de sección (eyebrow) en celeste ---------- */
+.eyebrow { color: var(--leviatan-ice); }
+.eyebrow-line { background: var(--leviatan-ice); }
