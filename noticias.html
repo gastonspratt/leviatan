@@ -3,151 +3,168 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#11110f">
+<meta name="theme-color" content="#020405">
+<title>Noticias y novedades — Leviatán</title>
 <meta name="description" content="Noticias, actividades y novedades de Tienda Leviatán: ferias, proyectos y encuentros alrededor de la música, los cómics, los libros y el coleccionismo.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://tiendaleviatan.com/noticias.html">
+<link rel="icon" href="img/favicon.ico">
+
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Leviatán">
 <meta property="og:title" content="Noticias y novedades — Leviatán">
 <meta property="og:description" content="Ferias, actividades, proyectos y novedades de Leviatán.">
 <meta property="og:url" content="https://tiendaleviatan.com/noticias.html">
-<meta property="og:image" content="https://tiendaleviatan.com/img/emblema-leviatan.png">
-<link rel="icon" href="img/favicon.ico">
+<meta property="og:image" content="https://tiendaleviatan.com/img/og-leviatan.jpg">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>Noticias y novedades — Leviatán</title>
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Cinzel:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Exo+2:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="css/leviatan-base.css">
+<link rel="stylesheet" href="css/editorial.css">
 <style>
-/* Noticias: extensión visual del sistema actual de Leviatán. */
-.news-page{background:#11110f;color:#e8e1cf;min-height:100vh}
-.news-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr);gap:35px;align-items:center;min-height:430px;padding:75px max(6vw,calc((100vw - 1240px)/2));overflow:hidden;background:radial-gradient(ellipse at 78% 45%,rgba(182,78,54,.17),transparent 42%),linear-gradient(115deg,#11110f 0%,#191713 58%,#241a16 100%);border-bottom:1px solid rgba(218,205,174,.2)}
-.news-hero:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background:repeating-linear-gradient(135deg,transparent 0 18px,rgba(218,205,174,.09) 19px,transparent 20px 39px)}
-.news-hero__content,.news-hero__side,.news-hero__bottomline{position:relative;z-index:1}
-.news-eyebrow,.news-kicker{display:flex;align-items:center;gap:10px;color:#b58a68;font:.68rem 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
-.news-eyebrow__dot{width:7px;height:7px;border-radius:50%;background:#b64e36;box-shadow:0 0 12px rgba(182,78,54,.7)}
-.news-hero h1{margin:24px 0 18px;color:#e8e1cf;font:900 clamp(4.4rem,9vw,8rem)/.8 'Barlow Condensed',Impact,sans-serif;letter-spacing:-.025em;text-transform:uppercase}
-.news-hero h1 em{color:#b64e36;font-style:normal}
-.news-hero__content>p{max-width:570px;margin:0 0 25px;color:#c2b9a7;font-size:.9rem;line-height:1.8}
-.news-hero__cta{display:inline-flex;align-items:center;gap:22px;padding:14px 18px;border:1px solid #8b604b;background:#3a211a;color:#f0dfc8;text-decoration:none;font:.68rem 'DM Mono',monospace;letter-spacing:.1em;transition:.2s}
-.news-hero__cta:hover{background:#5a3024;border-color:#bd765c}
-.news-hero__side{display:flex;flex-direction:column;align-items:flex-end;gap:16px;color:#a88c69}
-.news-hero__side-word{font:900 clamp(4rem,9vw,8rem)/.8 'Barlow Condensed',Impact,sans-serif;color:rgba(218,205,174,.13)}
-.news-hero__side-line{width:100%;max-width:260px;height:1px;background:#b64e36}
-.news-hero__side-small{max-width:270px;text-align:right;color:#a99f8d;font:.62rem/1.8 'DM Mono',monospace;letter-spacing:.12em}
-.news-hero__bottomline{grid-column:1/-1;display:flex;justify-content:space-between;gap:14px;margin-top:5px;padding-top:17px;border-top:1px solid rgba(218,205,174,.18);color:#a99f8d;font:.6rem 'DM Mono',monospace;letter-spacing:.13em}
-.news-hero__bottomline-mark{color:#b64e36}
-.news-wrap{width:100%;max-width:1500px;margin:0 auto;padding:65px max(6vw,calc((100vw - 1240px)/2)) 70px}
-.news-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 0 22px}
-.news-section-heading h2{margin:10px 0 0;color:#e8e1cf;font:800 clamp(2.2rem,4vw,3rem)/.95 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase}
-.news-section-intro{max-width:620px;margin:13px 0 0;color:#c2b9a7;font-size:.8rem;line-height:1.75}
-.news-archive-mark{display:flex;flex-direction:column;align-items:flex-end;gap:7px;padding:12px 15px;border:1px solid rgba(218,205,174,.2);white-space:nowrap;color:#a88c69;font:.62rem 'DM Mono',monospace;letter-spacing:.08em}
-.news-archive-mark strong{color:#d7c4a7;font:700 1.2rem 'Barlow Condensed',Impact,sans-serif}
+/* Solo lo propio de Noticias */
+.news-wrap{padding-bottom:70px}
 .news-list{display:grid;gap:17px}
-.news-article{position:relative;display:grid;grid-template-columns:155px minmax(0,1fr);gap:28px;padding:27px 30px;border:1px solid rgba(218,205,174,.2);background:linear-gradient(145deg,rgba(218,205,174,.035),transparent 65%),#171613;color:#e8e1cf}
-.news-article--featured{border-color:rgba(181,138,104,.42);background:linear-gradient(110deg,rgba(182,78,54,.09),rgba(255,255,255,.015) 44%),#171613}
-.news-article__rail{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding-right:20px;border-right:1px solid rgba(218,205,174,.18)}
-.news-article__number{color:#b64e36;font:800 3.4rem/.9 'Barlow Condensed',Impact,sans-serif}
-.news-article__date{display:flex;flex-direction:column;color:#eee5d2;font:800 2.7rem/.9 'Barlow Condensed',Impact,sans-serif}
-.news-article__date small{margin-top:6px;color:#a88c69;font:.62rem 'DM Mono',monospace;letter-spacing:.14em}
-.news-article__place{color:#a99f8d;font:.56rem/1.7 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.news-article{position:relative;display:grid;grid-template-columns:155px minmax(0,1fr);gap:28px;padding:27px 30px;border:1px solid var(--lv-line);background:linear-gradient(145deg,#0d181c,#04090b);color:var(--lv-paper)}
+.news-article--featured{border-color:rgba(121,220,231,.4);background:linear-gradient(110deg,rgba(40,116,126,.2),rgba(255,255,255,.01) 44%),var(--lv-panel)}
+.news-article__rail{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding-right:20px;border-right:1px solid var(--lv-line)}
+.news-article__number{color:var(--leviatan-ice);font:700 3.2rem/.9 "Rajdhani",sans-serif}
+.news-article__date{display:flex;flex-direction:column;color:var(--lv-paper);font:700 2.6rem/.9 "Rajdhani",sans-serif}
+.news-article__date small{margin-top:6px;color:#8da5a8;font:700 .75rem "Rajdhani",sans-serif;letter-spacing:.16em}
+.news-article__place{color:#8da5a8;font:700 .72rem/1.7 "Rajdhani",sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .news-article__body{min-width:0;max-width:900px}
-.news-article__meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px;color:#a99f8d;font:.58rem 'DM Mono',monospace;letter-spacing:.09em;text-transform:uppercase}
-.news-status{display:inline-flex;align-items:center;padding:7px 9px;border:1px solid rgba(181,138,104,.45);color:#d7c4a7;font:.56rem 'DM Mono',monospace;letter-spacing:.08em}
-.news-status--muted{border-color:rgba(218,205,174,.25);color:#bdb3a1}
-.news-card-kicker{display:block;margin:0 0 10px;color:#b58a68;font:.62rem 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
-.news-article__body h3{margin:0 0 17px;color:#eee5d2;font:700 clamp(1.8rem,3.3vw,2.45rem)/1.02 'Barlow Condensed',Impact,sans-serif}
-.news-article__body p{margin:0 0 14px;color:#bdb3a1;font-size:.78rem;line-height:1.85}
-.news-article__body p strong{color:#eee5d2}
-.news-article__body .news-lead{color:#d0c7b6;font-size:.86rem}
-.news-confirmation{display:flex;align-items:center;gap:10px;margin:21px 0;padding:12px 14px;border:1px solid rgba(181,138,104,.32);color:#d7c4a7;font:.58rem 'DM Mono',monospace;letter-spacing:.05em}
-.news-confirmation__dot{width:7px;height:7px;flex:none;border-radius:50%;background:#b64e36;box-shadow:0 0 10px rgba(182,78,54,.55)}
-.news-signoff{color:#eee5d2!important;font-weight:700}
+.news-article__meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px;color:#8da5a8;font:700 .75rem "Rajdhani",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.news-status{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid rgba(121,220,231,.45);color:var(--leviatan-ice);font:700 .72rem "Rajdhani",sans-serif;letter-spacing:.12em}
+.news-status--muted{border-color:var(--lv-line);color:var(--lv-muted)}
+.news-card-kicker{display:block;margin:0 0 10px;color:var(--leviatan-ice);font:700 .78rem "Rajdhani",sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.news-article__body h3{margin:0 0 17px;color:var(--lv-paper);font-size:clamp(1.4rem,2.6vw,2rem)!important;line-height:1.15!important}
+.news-article__body p{margin:0 0 14px;color:var(--lv-muted);font-size:.95rem;line-height:1.8}
+.news-article__body p strong{color:var(--lv-paper)}
+.news-article__body .news-lead{color:#c3d0d0;font-size:1.02rem}
+.news-confirmation{display:flex;align-items:center;gap:10px;margin:21px 0;padding:12px 14px;border:1px solid rgba(121,220,231,.35);color:var(--lv-paper);font:700 .8rem "Rajdhani",sans-serif;letter-spacing:.08em}
+.news-confirmation__dot{width:7px;height:7px;flex:none;border-radius:50%;background:var(--leviatan-ice);box-shadow:0 0 10px rgba(121,220,231,.6)}
+.news-article__body .news-signoff{color:var(--lv-paper);font-weight:700}
 .news-subblocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
-.news-subblocks>div{padding:17px 16px;border-top:2px solid #b64e36;background:#1b1915}
-.news-subblocks h4{margin:0 0 9px;color:#eee5d2;font:700 1.25rem/1.05 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase}
-.news-subblocks p{margin:0;font-size:.68rem;line-height:1.7}
-.news-footerline{display:flex;justify-content:space-between;gap:14px;margin-top:28px;padding-top:13px;border-top:1px solid rgba(218,205,174,.18);color:#a99f8d;font:.56rem 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
-@media(max-width:1000px){.news-hero{grid-template-columns:1fr;min-height:0}.news-hero__side{display:none}.news-subblocks{grid-template-columns:1fr}}
-@media(max-width:680px){.news-hero{padding:65px 22px 26px;gap:28px}.news-hero h1{font-size:clamp(3.8rem,16vw,5.3rem)}.news-hero__bottomline{flex-wrap:wrap;justify-content:flex-start;font-size:.5rem}.news-wrap{padding:48px 22px 0}.news-section-heading{align-items:flex-start;flex-direction:column}.news-archive-mark{align-items:flex-start}.news-article{grid-template-columns:1fr;gap:20px;padding:21px 19px}.news-article__rail{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:12px;padding:0 0 15px;border-right:0;border-bottom:1px solid rgba(218,205,174,.18)}.news-article__number{font-size:2.1rem}.news-article__date{font-size:2rem}.news-article__date small{font-size:.5rem}.news-article__place{justify-self:end;text-align:right}.news-article__body h3{font-size:1.85rem}.news-article__body p{font-size:.72rem}.news-footerline{flex-direction:column;margin-bottom:45px}}
+.news-subblocks>div{padding:17px 16px;border-top:2px solid var(--leviatan-ice);background:#081115}
+.news-subblocks h4{margin:0 0 9px;color:var(--lv-paper);font:700 1.1rem/1.15 "Rajdhani",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.news-subblocks p{margin:0;font-size:.85rem;line-height:1.65}
+.news-footerline{display:flex;justify-content:space-between;gap:14px;margin-top:28px;padding-top:13px;border-top:1px solid var(--lv-line);color:#8da5a8;font:700 .72rem "Rajdhani",sans-serif;letter-spacing:.16em;text-transform:uppercase}
+@media(max-width:1000px){.news-subblocks{grid-template-columns:1fr}}
+@media(max-width:680px){.news-article{grid-template-columns:1fr;gap:20px;padding:21px 19px}.news-article__rail{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:12px;padding:0 0 15px;border-right:0;border-bottom:1px solid var(--lv-line)}.news-article__number{font-size:2rem}.news-article__date{font-size:1.9rem}.news-article__date small{font-size:.65rem}.news-article__place{justify-self:end;text-align:right}.news-article__body p{font-size:.92rem}.news-footerline{flex-direction:column;margin-bottom:45px}}
 </style>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
+
 <header class="site-header">
-<a class="wordmark" href="index.html" aria-label="Leviatán, inicio"><span class="wordmark-mark">L</span><span><b>LEVIATÁN</b><small>DISCOS · CÓMICS · LIBROS</small></span></a>
-<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">MENÚ <span>＋</span></button>
-<nav id="main-nav" class="main-nav" aria-label="Navegación principal">
-<a href="musica.html">Música</a><a href="comics.html">Cómics</a><a href="libros.html">Libros</a><a href="figuras.html">Objetos</a><a href="agenda.html">Agenda</a><a href="noticias.html" aria-current="page">Noticias</a><a href="index.html#comanda">Mi pedido</a><a href="contacto.html" class="nav-contact">Contacto <span>↗</span></a>
-</nav>
+  <a class="wordmark" href="index.html" aria-label="Leviatán, inicio">
+    <span class="wordmark-mark">L</span>
+    <span><b>LEVIATÁN</b><small>DISCOS · CÓMICS · LIBROS</small></span>
+  </a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">MENÚ</button>
+  <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+    <a href="musica.html">Música</a>
+    <a href="comics.html">Cómics</a>
+    <a href="libros.html">Libros</a>
+    <a href="figuras.html">Objetos</a>
+    <a href="agenda.html">Agenda</a>
+    <a href="noticias.html" aria-current="page">Noticias</a>
+    <a href="index.html#comanda">Mi pedido</a>
+    <a href="contacto.html" class="nav-contact">Contacto</a>
+  </nav>
 </header>
-<main class="news-page">
-<section class="news-hero" aria-labelledby="news-title">
-<div class="news-hero__content">
-<span class="news-eyebrow"><span class="news-eyebrow__dot"></span> LEVIATÁN / ACTUALIDAD</span>
-<h1 id="news-title">NOTICIAS<br><em>QUE NOS MUEVEN.</em></h1>
-<p>Ferias, novedades, proyectos y encuentros. Todo lo que vamos construyendo alrededor de la música, los cómics, los libros y el coleccionismo.</p>
-<a class="news-hero__cta" href="#actualidad">LEER LAS NOVEDADES <span aria-hidden="true">↓</span></a>
-</div>
-<div class="news-hero__side" aria-hidden="true"><span class="news-hero__side-word">NEWS</span><span class="news-hero__side-line"></span><span class="news-hero__side-small">CULTURA · ENCUENTROS · PROYECTOS<br>GENERAL CABRERA · CÓRDOBA</span></div>
-<div class="news-hero__bottomline" aria-hidden="true"><span>LA VIDA DE LA TIENDA</span><span class="news-hero__bottomline-mark">✳</span><span>ENCUENTROS Y ACTIVIDADES</span><span class="news-hero__bottomline-mark">✳</span><span>EL PROYECTO LEVIATÁN</span></div>
-</section>
-<section class="news-wrap" id="actualidad" aria-labelledby="news-section-title">
-<div class="news-section-heading"><div><span class="news-kicker">CRÓNICAS, NOVEDADES Y ACTIVIDADES</span><h2 id="news-section-title">LO QUE ESTÁ PASANDO EN LEVIATÁN</h2><p class="news-section-intro">Un registro de ferias, encuentros y nuevas etapas del proyecto.</p></div><div class="news-archive-mark"><span>ARCHIVO</span><strong>2026</strong></div></div>
-<div class="news-list">
-<article class="news-article news-article--featured">
-<aside class="news-article__rail" aria-label="Datos del evento"><span class="news-article__number">01</span><time class="news-article__date" datetime="2026-10-16">16<small>OCT 2026</small></time><span class="news-article__place">2.ª FERIA DEL LIBRO<br>BIBLIOTECA ISJLC</span></aside>
-<div class="news-article__body">
-<div class="news-article__meta"><span class="news-status">PARTICIPACIÓN REALIZADA</span><span>16 OCT 2026</span></div>
-<span class="news-card-kicker">LEVIATÁN / EVENTOS</span>
-<h3>Leviatán participó con éxito de la segunda Feria del Libro de la Biblioteca del ISJLC</h3>
-<p class="news-lead">Una jornada de encuentros, lecturas, historietas y buena música. Estuvimos presentes desde la apertura, a las 10:00, hasta el cierre de la feria, a las 19:30, compartiendo con el público una selección de nuestro catálogo.</p>
-<p>Nuestra propuesta tuvo como protagonistas a los cómics del <strong>Universo DC</strong>, que despertaron especial interés entre los visitantes. También presentamos historietas de <strong>Marvel</strong> y una selección de libros de autores y autoras como <strong>Mariana Enríquez, Federico Falco y Malena Pichot</strong>, entre otros.</p>
-<p>La participación fue una excelente oportunidad para dar a conocer el proyecto Leviatán ante nuevos públicos. Para muchos de los visitantes fuimos el descubrimiento de un emprendimiento de <strong>General Cabrera, Córdoba</strong>, con conexión con Buenos Aires y con un catálogo que reúne distintas expresiones de la cultura, la música y el coleccionismo.</p>
-<p>También hubo lugar para esos pequeños momentos que hacen especial una jornada. Uno de ellos fue la sonrisa de un cliente metalero que, al realizar la compra de un cómic, recibió de regalo el CD <strong><em>Blackout</em></strong>, del legendario grupo alemán <strong>Scorpions</strong>. Una combinación perfecta entre historietas y heavy rock, muy al estilo Leviatán.</p>
-<p>Nos llevamos una experiencia muy positiva y el reconocimiento de la organización, que nos invitó a participar de la edición del año próximo. Será un placer volver a formar parte de esta propuesta cultural y reencontrarnos con quienes se acercaron a conocer nuestro proyecto.</p>
-<div class="news-confirmation"><span class="news-confirmation__dot"></span><span>Participación concretada · Invitados para la edición 2027</span></div>
-<p class="news-signoff">Gracias a la organización y a todas las personas que se acercaron a compartir esta jornada con nosotros. ¡Nos vemos en la próxima edición!</p>
-</div>
-</article>
-<article class="news-article">
-<aside class="news-article__rail" aria-label="Datos de la publicación"><span class="news-article__number">02</span><time class="news-article__date" datetime="2026-09">SEP<small>2026</small></time><span class="news-article__place">ACTUALIZACIÓN<br>TIENDA LEVIATÁN</span></aside>
-<div class="news-article__body">
-<div class="news-article__meta"><span class="news-status news-status--muted">ACTUALIZACIÓN</span><span>SEPTIEMBRE 2026</span></div>
-<span class="news-card-kicker">LA WEB DE LEVIATÁN CRECE</span>
-<h3>Nueva etapa para Tienda Leviatán</h3>
-<p>La web de Tienda Leviatán sigue creciendo. En esta nueva actualización incorporamos varias novedades pensadas para hacer más completa la experiencia de quienes nos visitan y, sobre todo, para seguir construyendo este espacio alrededor de la música, los cómics y el coleccionismo.</p>
-<div class="news-subblocks">
-<div><h4>Ahora también tenemos cómics</h4><p>El catálogo se amplía con una nueva sección dedicada a cómics y novelas gráficas, con títulos, editoriales, números, estado y disponibilidad.</p></div>
-<div><h4>Una banda sonora para acompañar la visita</h4><p>Incorporamos un reproductor de música flotante que permite escuchar nuestra propia banda sonora mientras recorrés la página.</p></div>
-<div><h4>Nuevas secciones</h4><p>La web empieza a convertirse en algo más que un catálogo. Sumamos noticias, una agenda de recitales de rock y metal y nuevos contenidos relacionados con nuestra pasión por la música y el coleccionismo.</p></div>
-</div>
-<p class="news-signoff">Y esto recién empieza.</p>
-<p>Estamos trabajando para que <strong>Tienda Leviatán</strong> sea cada vez más que una tienda: un lugar para descubrir música, cómics, historias y objetos que merecen formar parte de una colección.</p>
-</div>
-</article>
-</div>
-<div class="news-footerline"><span>LEVIATÁN · GENERAL CABRERA</span><span>MÚSICA · CÓMICS · LIBROS · OBJETOS</span></div>
-</section>
+
+<main class="lv-page">
+  <section class="lv-hero" aria-labelledby="news-title">
+    <div class="lv-hero__content">
+      <p class="eyebrow"><span class="eyebrow-line"></span> LEVIATÁN / ACTUALIDAD</p>
+      <h1 id="news-title">NOTICIAS<br><em>QUE NOS MUEVEN.</em></h1>
+      <p class="lv-hero__lede">Ferias, novedades, proyectos y encuentros. Todo lo que vamos construyendo alrededor de la música, los cómics, los libros y el coleccionismo.</p>
+      <a class="button button-solid" href="#actualidad">LEER LAS NOVEDADES ↓</a>
+    </div>
+    <div class="lv-hero__side" aria-hidden="true">
+      <span class="lv-hero__word">NEWS</span>
+      <span class="lv-hero__rule"></span>
+      <span class="lv-hero__small">CULTURA · ENCUENTROS · PROYECTOS<br>GENERAL CABRERA · CÓRDOBA</span>
+    </div>
+    <div class="lv-hero__bottomline" aria-hidden="true">
+      <span>LA VIDA DE LA TIENDA</span><span class="lv-hero__mark">✳</span><span>ENCUENTROS Y ACTIVIDADES</span><span class="lv-hero__mark">✳</span><span>EL PROYECTO LEVIATÁN</span>
+    </div>
+  </section>
+
+  <section class="lv-wrap news-wrap" id="actualidad" aria-labelledby="news-section-title">
+    <div class="lv-section-heading">
+      <div>
+        <span class="lv-kicker">Crónicas, novedades y actividades</span>
+        <h2 id="news-section-title">LO QUE ESTÁ PASANDO EN LEVIATÁN</h2>
+        <p class="lv-section-intro">Un registro de ferias, encuentros y nuevas etapas del proyecto.</p>
+      </div>
+      <div class="lv-stamp"><span>ARCHIVO</span><strong>2026</strong></div>
+    </div>
+
+    <div class="news-list">
+      <article class="news-article news-article--featured">
+        <aside class="news-article__rail" aria-label="Datos del evento">
+          <span class="news-article__number">01</span>
+          <time class="news-article__date" datetime="2026-10-16">16<small>OCT 2026</small></time>
+          <span class="news-article__place">2.ª FERIA DEL LIBRO<br>BIBLIOTECA ISJLC</span>
+        </aside>
+        <div class="news-article__body">
+          <div class="news-article__meta"><span class="news-status">PARTICIPACIÓN REALIZADA</span><span>16 OCT 2026</span></div>
+          <span class="news-card-kicker">LEVIATÁN / EVENTOS</span>
+          <h3>Leviatán participó con éxito de la segunda Feria del Libro de la Biblioteca del ISJLC</h3>
+          <p class="news-lead">Una jornada de encuentros, lecturas, historietas y buena música. Estuvimos presentes desde la apertura, a las 10:00, hasta el cierre de la feria, a las 19:30, compartiendo con el público una selección de nuestro catálogo.</p>
+          <p>Nuestra propuesta tuvo como protagonistas a los cómics del <strong>Universo DC</strong>, que despertaron especial interés entre los visitantes. También presentamos historietas de <strong>Marvel</strong> y una selección de libros de autores y autoras como <strong>Mariana Enríquez, Federico Falco y Malena Pichot</strong>, entre otros.</p>
+          <p>La participación fue una excelente oportunidad para dar a conocer el proyecto Leviatán ante nuevos públicos. Para muchos de los visitantes fuimos el descubrimiento de un emprendimiento de <strong>General Cabrera, Córdoba</strong>, con conexión con Buenos Aires y con un catálogo que reúne distintas expresiones de la cultura, la música y el coleccionismo.</p>
+          <p>También hubo lugar para esos pequeños momentos que hacen especial una jornada. Uno de ellos fue la sonrisa de un cliente metalero que, al realizar la compra de un cómic, recibió de regalo el CD <strong><em>Blackout</em></strong>, del legendario grupo alemán <strong>Scorpions</strong>. Una combinación perfecta entre historietas y heavy rock, muy al estilo Leviatán.</p>
+          <p>Nos llevamos una experiencia muy positiva y el reconocimiento de la organización, que nos invitó a participar de la edición del año próximo. Será un placer volver a formar parte de esta propuesta cultural y reencontrarnos con quienes se acercaron a conocer nuestro proyecto.</p>
+          <div class="news-confirmation"><span class="news-confirmation__dot"></span><span>Participación concretada · Invitados para la edición 2027</span></div>
+          <p class="news-signoff">Gracias a la organización y a todas las personas que se acercaron a compartir esta jornada con nosotros. ¡Nos vemos en la próxima edición!</p>
+        </div>
+      </article>
+
+      <article class="news-article">
+        <aside class="news-article__rail" aria-label="Datos de la publicación">
+          <span class="news-article__number">02</span>
+          <time class="news-article__date" datetime="2026-09">SEP<small>2026</small></time>
+          <span class="news-article__place">ACTUALIZACIÓN<br>TIENDA LEVIATÁN</span>
+        </aside>
+        <div class="news-article__body">
+          <div class="news-article__meta"><span class="news-status news-status--muted">ACTUALIZACIÓN</span><span>SEPTIEMBRE 2026</span></div>
+          <span class="news-card-kicker">LA WEB DE LEVIATÁN CRECE</span>
+          <h3>Nueva etapa para Tienda Leviatán</h3>
+          <p>La web de Tienda Leviatán sigue creciendo. En esta nueva actualización incorporamos varias novedades pensadas para hacer más completa la experiencia de quienes nos visitan y, sobre todo, para seguir construyendo este espacio alrededor de la música, los cómics y el coleccionismo.</p>
+          <div class="news-subblocks">
+            <div><h4>Ahora también tenemos cómics</h4><p>El catálogo se amplía con una nueva sección dedicada a cómics y novelas gráficas, con títulos, editoriales, números, estado y disponibilidad.</p></div>
+            <div><h4>Una banda sonora para acompañar la visita</h4><p>Incorporamos un reproductor de música flotante que permite escuchar nuestra propia banda sonora mientras recorrés la página.</p></div>
+            <div><h4>Nuevas secciones</h4><p>La web empieza a convertirse en algo más que un catálogo. Sumamos noticias, una agenda de recitales de rock y metal y nuevos contenidos relacionados con nuestra pasión por la música y el coleccionismo.</p></div>
+          </div>
+          <p class="news-signoff">Y esto recién empieza.</p>
+          <p>Estamos trabajando para que <strong>Tienda Leviatán</strong> sea cada vez más que una tienda: un lugar para descubrir música, cómics, historias y objetos que merecen formar parte de una colección.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="news-footerline"><span>LEVIATÁN · GENERAL CABRERA</span><span>MÚSICA · CÓMICS · LIBROS · OBJETOS</span></div>
+  </section>
 </main>
-<footer class="site-footer">
-<a class="footer-brand" href="index.html">LEVIATÁN<span>®</span></a>
-<div class="footer-motto">EL LEGADO NO SE HEREDA.<br><em>SE CONQUISTA.</em></div>
-<div class="footer-meta"><span>GENERAL CABRERA · CÓRDOBA</span><span>FEDERICO GASTÓN SPRATT</span><span>© LEVIATÁN</span></div>
+
+<footer class="site-footer" id="pie">
+  <a class="footer-brand" href="index.html" aria-label="Tienda Leviatán, volver al inicio">LEVIATÁN</a>
+  <p class="footer-motto">DISCOS · CÓMICS · LIBROS<br><em>OBJETOS CON HISTORIA</em></p>
+  <div class="footer-meta">
+    <span>GENERAL CABRERA · CÓRDOBA</span>
+    <a href="https://www.instagram.com/tiendaleviatan/" target="_blank" rel="noopener">INSTAGRAM</a>
+    <a href="#actualidad">VOLVER ARRIBA ↑</a>
+    <span>© 2026 TIENDA LEVIATÁN</span>
+  </div>
 </footer>
-<script>
-const toggle=document.querySelector('.menu-toggle');
-const nav=document.querySelector('.main-nav');
-toggle.addEventListener('click',()=>{
- const open=toggle.getAttribute('aria-expanded')==='true';
- toggle.setAttribute('aria-expanded',String(!open));
- nav.classList.toggle('is-open',!open);
-});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
- nav.classList.remove('is-open');
- toggle.setAttribute('aria-expanded','false');
-}));
-</script>
+
+<script src="js/site.js"></script>
 </body>
 </html>
