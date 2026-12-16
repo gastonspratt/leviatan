@@ -3,134 +3,137 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080909">
-<meta name="description" content="Catálogo de libros de Leviatán. Buscá por título o autor y consultá disponibilidad.">
+<meta name="theme-color" content="#020405">
+<title>Libros — Leviatán</title>
+<meta name="description" content="Catálogo de libros de Leviatán. Buscá por título o autor y armá tu pedido. Envíos a todo el país.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://tiendaleviatan.com/libros.html">
+<link rel="icon" href="img/favicon.ico">
+
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Leviatán">
 <meta property="og:title" content="Libros — Leviatán">
-<meta property="og:description" content="Literatura, clásicos y voces contemporáneas para descubrir en Leviatán.">
+<meta property="og:description" content="Literatura, clásicos y voces contemporáneas. Envíos a todo el país.">
 <meta property="og:url" content="https://tiendaleviatan.com/libros.html">
-<meta property="og:image" content="https://tiendaleviatan.com/img/emblema-leviatan.png">
-<link rel="icon" href="img/favicon.ico">
+<meta property="og:image" content="https://tiendaleviatan.com/img/og-leviatan.jpg">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>Libros — Leviatán</title>
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Cinzel:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Exo+2:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
-<style>
-.books-catalog{width:100%;max-width:1600px;margin:0 auto;padding:72px 7vw 110px}
-.books-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px}
-.books-heading .eyebrow{margin-bottom:18px}
-.books-heading h1{margin:0;color:var(--paper);font:800 clamp(48px,6vw,76px)/.88 var(--display);letter-spacing:-.015em;text-transform:uppercase}
-.books-heading h1 em{color:var(--rust);font-style:normal}
-.books-heading>p{max-width:340px;margin:0 4vw 5px 20px;color:#a9a18f;font-size:12px;line-height:1.8}
-.books-search-panel{margin:0 0 24px;padding:22px 24px 24px;border:1px solid var(--line);background:#111211}
-.books-search-meta{display:flex;justify-content:space-between;gap:15px;margin-bottom:14px;color:#a79d88;font:8px var(--mono);letter-spacing:.13em}
-.books-controls{display:flex;align-items:stretch;gap:12px}
-.books-search{display:flex;flex:1;align-items:center;gap:13px;width:100%;min-width:0;min-height:56px;padding:0 16px;border:1px solid rgba(216,210,194,.2);background:#080909}
-.books-search:focus-within{border-color:#b7a98b}
-.books-search-icon{color:var(--rust);font-size:24px;line-height:1}
-#buscador{width:100%;min-width:0;padding:14px 0;border:0;outline:0;background:transparent;color:var(--paper);font:500 14px var(--body)}
-#buscador::placeholder{color:#827d72}
-#filtro-precio{min-width:165px;padding:0 13px;border:1px solid rgba(216,210,194,.2);border-radius:0;background:#080909;color:#a9a18f;font:10px var(--mono);letter-spacing:.04em}
-.books-results-label{display:flex;justify-content:space-between;gap:15px;margin:0 0 17px;padding-bottom:12px;border-bottom:1px solid var(--line);color:#a79d88;font:8px var(--mono);letter-spacing:.13em}
-.books-catalog #resultados{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:stretch}
-.books-catalog #resultados .card{min-width:0;overflow:hidden;display:flex;flex-direction:column;border:1px solid #514936;background:linear-gradient(145deg,#202221,#090a0a);box-shadow:none}
-.books-catalog #resultados .card:hover{border-color:#b7a98b;transform:translateY(-3px)}
-.book-cover{position:relative;display:flex;aspect-ratio:3/4;flex-direction:column;justify-content:space-between;overflow:hidden;padding:16px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 50% 35%,#39362e 0,#171815 48%,#080909 100%)}
-.book-cover:before{position:absolute;inset:9px;border:1px solid rgba(183,169,139,.28);content:"";pointer-events:none}
-.book-cover__mark,.book-cover__title,.book-cover__author{position:relative;z-index:1}
-.book-cover__mark{color:#b7a98b;font:8px var(--mono);letter-spacing:.16em}
-.book-cover__title{margin:auto 0;color:#e8dfca;font:700 clamp(17px,1.7vw,25px)/.98 var(--display);letter-spacing:.015em;text-transform:uppercase;overflow-wrap:anywhere}
-.book-cover__author{margin-top:14px;color:#b7a98b;font:9px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
-.book-cover--image{padding:0;background:#080909}
-.book-cover--image:before{display:none}
-.book-cover--image .book-cover__mark,.book-cover--image .book-cover__title,.book-cover--image .book-cover__author{display:none}
-.book-cover__image{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain}
-.book-cover__image[hidden]{display:none}
-.book-cover__image-fallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center;padding:20px;color:#a9a18f;font:10px var(--mono);text-align:center}
-.book-cover--image.image-error .book-cover__image-fallback{display:flex}
-.book-cover--generated{background:radial-gradient(ellipse at 50% 35%,#39362e 0,#171815 48%,#080909 100%)}
-.book-cover__notice{position:relative;z-index:1;margin-top:12px;color:#a79d88;font:7px/1.5 var(--mono);letter-spacing:.08em;text-align:center}
-.book-data{display:grid;gap:6px;margin:10px 0 4px;padding-top:9px;border-top:1px solid rgba(216,210,194,.12)}
-.book-data__row{display:grid;grid-template-columns:minmax(72px,.8fr) minmax(0,1.5fr);gap:8px;font-size:10px;line-height:1.45;overflow-wrap:anywhere}
-.book-data__label{color:#b7a98b;font:8px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase}
-.book-data__value{color:#aaa394}
-.book-cover--loading{background:radial-gradient(ellipse at 50% 35%,#39362e 0,#171815 48%,#080909 100%)}
-.precio-consultar{font-size:11px!important;letter-spacing:.08em}
-.books-loading,.books-error{grid-column:1/-1;padding:34px 20px;border:1px dashed var(--line);color:#a9a18f;text-align:center;font:11px var(--mono);line-height:1.8}
 
-.books-catalog #resultados .card-body{display:flex;flex:1;min-height:205px;flex-direction:column;padding:14px}
-.books-catalog #resultados .card h3{margin:0 0 8px;color:#b7a98b;font:10px var(--mono);letter-spacing:.08em;line-height:1.5;text-transform:uppercase}
-.books-catalog #resultados .card p{margin:0 0 6px;color:#a9a18f;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
-.books-catalog #resultados .card p strong{color:var(--paper);font-size:14px}
-.books-catalog #resultados .precio-slot{min-height:38px;display:flex;align-items:flex-start;margin:8px 0 4px}
-.books-catalog #resultados .precio{display:inline-block;padding:6px 9px;border:1px solid #62553e;background:#191814;color:var(--paper);font:700 16px var(--display)}
-.books-catalog #resultados .beneficio-local-slot{min-height:0;margin:0 0 8px}
-.books-catalog #resultados .beneficio-local-aviso{display:block;color:#c58a65;font:9px/1.5 var(--mono)}
-.books-catalog #resultados .btn-agregar-catalogo{display:block;width:100%;margin:0 0 9px;padding:11px 8px;border:1px solid #62553e;background:#211d16;color:var(--paper);font:9px var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .2s,border-color .2s}
-.books-catalog #resultados .btn-agregar-catalogo:hover:not(:disabled){border-color:var(--rust);background:#2b1b15}
-.books-catalog #resultados .btn-agregar-catalogo:disabled{cursor:default;opacity:.55}
-.books-catalog #resultados .btn-whatsapp{display:block;width:100%;margin-top:auto;padding:11px 8px;border:1px solid #62553e;background:transparent;color:var(--paper);font:9px var(--mono);letter-spacing:.07em;text-align:center;text-transform:uppercase}
-.books-catalog #resultados .btn-whatsapp:hover{border-color:var(--rust);background:#211612}
-.books-catalog #resultados .sin-resultados{grid-column:1/-1;padding:40px 20px;border:1px dashed var(--line);color:#a9a18f;text-align:center}
-@media(max-width:1100px){.books-catalog #resultados{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:900px){.books-heading{display:block}.books-heading>p{margin:18px 0 0}.books-catalog #resultados{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:640px){.books-catalog{padding:80px 22px}.books-search-panel{padding:17px}.books-search-meta,.books-results-label{flex-direction:column;gap:8px}.books-controls{flex-direction:column}.books-catalog #resultados{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.books-catalog #resultados .card-body{min-height:190px;padding:11px}.books-catalog #resultados .card p{font-size:11px}#filtro-precio{min-height:44px}}
-@media(max-width:360px){.books-catalog #resultados{grid-template-columns:1fr}}
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="css/leviatan-base.css">
+<link rel="stylesheet" href="css/catalogo.css">
+<style>
+/* Solo lo propio de Libros: filtro de precio y portadas tipográficas */
+.lv-controls{display:flex;align-items:stretch;gap:12px}
+.lv-controls .lv-search{flex:1;min-width:0}
+#filtro-precio{min-width:180px;padding:0 14px;border:1px solid rgba(133,185,191,.3);border-radius:0;background:#030708;color:var(--lv-muted);font:700 .8rem "Rajdhani",sans-serif;letter-spacing:.1em}
+#filtro-precio:focus-visible{outline:2px solid var(--leviatan-ice);outline-offset:3px}
+
+.book-cover{position:relative;display:flex;aspect-ratio:3/4;flex-direction:column;justify-content:space-between;overflow:hidden;padding:16px;border-bottom:1px solid var(--lv-line);background:radial-gradient(ellipse at 50% 35%,#16333a 0,#0a181c 48%,#030708 100%)}
+.book-cover:before{position:absolute;inset:9px;border:1px solid rgba(121,220,231,.28);content:"";pointer-events:none}
+.book-cover__mark,.book-cover__title,.book-cover__author{position:relative;z-index:1}
+.book-cover__mark{color:var(--leviatan-ice);font:700 .7rem "Rajdhani",sans-serif;letter-spacing:.18em}
+.book-cover__title{margin:auto 0;color:var(--lv-paper);font:700 clamp(1rem,1.6vw,1.45rem)/1.05 "Cinzel",serif;letter-spacing:.02em;text-transform:uppercase;overflow-wrap:anywhere}
+.book-cover__author{margin-top:14px;color:var(--lv-muted);font:700 .8rem/1.5 "Rajdhani",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.book-cover__notice{position:relative;z-index:1;margin-top:12px;color:#6f8588;font:700 .62rem/1.5 "Rajdhani",sans-serif;letter-spacing:.1em;text-align:center}
+.book-cover--image{padding:0;background:#030708}
+.book-cover--image:before{display:none}
+.lv-catalog #resultados .card img.book-cover__image{position:relative;z-index:1;display:block;width:100%;height:100%;aspect-ratio:auto;padding:0;border:0;object-fit:contain}
+.book-cover__image[hidden]{display:none}
+.book-cover__image-fallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center;padding:20px;color:var(--lv-muted);font:700 .8rem "Rajdhani",sans-serif;letter-spacing:.1em;text-align:center}
+.book-cover--image.image-error .book-cover__image-fallback{display:flex}
+
+.book-data{display:grid;gap:6px;margin:10px 0 12px;padding-top:9px;border-top:1px solid var(--lv-line)}
+.book-data__row{display:grid;grid-template-columns:minmax(72px,.8fr) minmax(0,1.5fr);gap:8px;line-height:1.45;overflow-wrap:anywhere}
+.book-data__label{color:var(--leviatan-ice);font:700 .72rem/1.5 "Rajdhani",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.book-data__value{color:var(--lv-muted);font-size:.78rem}
+
+.books-loading,.books-error{grid-column:1/-1;padding:34px 20px;border:1px dashed var(--lv-line);color:var(--lv-muted);text-align:center;font:700 .85rem "Rajdhani",sans-serif;letter-spacing:.12em;line-height:1.8}
+
+@media(max-width:640px){.lv-controls{flex-direction:column}#filtro-precio{min-height:44px}}
 </style>
 </head>
+
 <body data-catalogo="libros">
 <div class="grain" aria-hidden="true"></div>
+
 <header class="site-header">
-  <a class="wordmark" href="index.html" aria-label="Leviatán, inicio"><span class="wordmark-mark">L</span><span><b>LEVIATÁN</b><small>DISCOS · CÓMICS · LIBROS</small></span></a>
-  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">MENÚ <span>＋</span></button>
+  <a class="wordmark" href="index.html" aria-label="Leviatán, inicio">
+    <span class="wordmark-mark">L</span>
+    <span><b>LEVIATÁN</b><small>DISCOS · CÓMICS · LIBROS</small></span>
+  </a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">MENÚ</button>
   <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
-    <a href="musica.html">Música</a><a href="comics.html">Cómics</a><a href="libros.html" aria-current="page">Libros</a><a href="figuras.html">Objetos</a>
-    <a href="agenda.html">Agenda</a><a href="noticias.html">Noticias</a><a href="index.html#comanda">Mi pedido</a><a href="contacto.html" class="nav-contact">Contacto <span>↗</span></a>
+    <a href="musica.html">Música</a>
+    <a href="comics.html">Cómics</a>
+    <a href="libros.html" aria-current="page">Libros</a>
+    <a href="figuras.html">Objetos</a>
+    <a href="agenda.html">Agenda</a>
+    <a href="noticias.html">Noticias</a>
+    <a href="index.html#comanda">Mi pedido</a>
+    <a href="contacto.html" class="nav-contact">Contacto</a>
   </nav>
 </header>
+
 <main>
-  <section class="books-catalog" id="catalogo" aria-labelledby="books-title">
-    <div class="books-heading">
-      <div><p class="eyebrow"><span class="eyebrow-line"></span> 03 / LA BIBLIOTECA · LIBROS</p><h1 id="books-title">LECTURAS <em>QUE PERDURAN.</em></h1></div>
-      <p>Buscá por título o autor. Cada libro tiene su mundo; consultá disponibilidad directamente por WhatsApp.</p>
+  <section class="lv-catalog" id="catalogo" aria-labelledby="books-title">
+
+    <div class="lv-catalog-heading">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> LA BIBLIOTECA · LIBROS</p>
+        <h1 id="books-title">LECTURAS <em>QUE PERDURAN.</em></h1>
+      </div>
+      <p>Buscá por título o autor. Sumá los libros a tu pedido o consultá disponibilidad por WhatsApp. Confirmamos stock y estado antes de cobrar.</p>
     </div>
-    <div class="books-search-panel">
-      <div class="books-search-meta"><span>BUSCAR EN EL CATÁLOGO</span><span>TÍTULO · AUTOR</span></div>
-      <div class="books-controls">
-        <label class="books-search" for="buscador"><span class="books-search-icon" aria-hidden="true">⌕</span><input id="buscador" type="search" placeholder="Buscar por título o autor..." autocomplete="off" aria-label="Buscar libros por título o autor"></label>
-        <select id="filtro-precio" aria-label="Filtrar por precio"><option value="todos">TODOS LOS PRECIOS</option><option value="10000">HASTA $10.000</option><option value="20000">$20.000</option></select>
+
+    <div class="lv-search-panel">
+      <div class="lv-search-meta">
+        <span>Buscar en el catálogo</span>
+        <span>Título · Autor</span>
+      </div>
+      <div class="lv-controls">
+        <label class="lv-search" for="buscador">
+          <span class="lv-search-icon" aria-hidden="true">⌕</span>
+          <input id="buscador" type="search" placeholder="Buscar por título o autor..." autocomplete="off" aria-label="Buscar libros por título o autor">
+        </label>
+        <select id="filtro-precio" aria-label="Filtrar por precio">
+          <option value="todos">TODOS LOS PRECIOS</option>
+        </select>
       </div>
     </div>
-    <div class="books-results-label"><span id="libros-total">CATÁLOGO DE LIBROS</span><span>CONSULTAS POR WHATSAPP</span></div>
+
+    <div class="lv-results-label">
+      <span id="libros-total">Catálogo de libros</span>
+      <span>Envíos a todo el país</span>
+    </div>
+
     <div id="resultados" aria-live="polite"></div>
   </section>
 </main>
-<footer class="site-footer"><a class="footer-brand" href="index.html">LEVIATÁN<span>®</span></a><div class="footer-motto">EL LEGADO NO SE HEREDA.<br><em>SE CONQUISTA.</em></div><div class="footer-meta"><span>GENERAL CABRERA · CÓRDOBA</span><span>FEDERICO GASTÓN SPRATT</span><span>© LEVIATÁN</span></div></footer>
-<script>
-const toggle = document.querySelector('.menu-toggle');
-const nav = document.querySelector('.main-nav');
-toggle.addEventListener('click', () => {
-  const open = toggle.getAttribute('aria-expanded') === 'true';
-  toggle.setAttribute('aria-expanded', String(!open));
-  nav.classList.toggle('is-open', !open);
-});
-nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  nav.classList.remove('is-open');
-  toggle.setAttribute('aria-expanded', 'false');
-}));
 
+<footer class="site-footer" id="pie">
+  <a class="footer-brand" href="index.html" aria-label="Tienda Leviatán, volver al inicio">LEVIATÁN</a>
+  <p class="footer-motto">DISCOS · CÓMICS · LIBROS<br><em>OBJETOS CON HISTORIA</em></p>
+  <div class="footer-meta">
+    <span>GENERAL CABRERA · CÓRDOBA</span>
+    <a href="https://www.instagram.com/tiendaleviatan/" target="_blank" rel="noopener">INSTAGRAM</a>
+    <a href="#catalogo">VOLVER ARRIBA ↑</a>
+    <span>© 2026 TIENDA LEVIATÁN</span>
+  </div>
+</footer>
+
+<script>
 const URL_LIBROS = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR_LPxA_j_r4zr2_LJAlf03uqkXrW2uj1dZE-diFxU8TD0ta0uh5_CFFoZdmbPVdCAJfg6dOfyjWVgt/pub?gid=198644870&single=true&output=csv';
 const WHATSAPP_NUMERO = '5493584283858';
 const LOCAL_KEY = 'leviatan_cabrera_local_v1';
 let libros = [];
 let columnasLibro = {titulo:null, autor:null, precio:null, estado:null, imagen:null};
 let seleccionInicial = [];
-let librosConPortada = [];
 
 const grid = document.getElementById('resultados');
 const buscar = document.getElementById('buscador');
@@ -193,7 +196,6 @@ const PORTADAS_LOCALES = [
   {archivo:'img/libros/carver-de-que-hablamos.webp',match:/dequehablamos|hablamosdeamor/},
   {archivo:'img/libros/carver-si-me-necesitas.webp',match:/simenecesitas|llamame.*carver/},
   {archivo:'img/libros/mcewan-primer-amor.webp',match:/primeramorultimosritos|ianmcewan/},
-  // Estos cuatro nombres corresponden a archivos que se están incorporando a img/libros/.
   {archivo:'img/libros/chejov-cuentos-imprescindibles.webp',match:/chejov.*cuentosimprescindibles|cuentosimprescindibles.*chejov/},
   {archivo:'img/libros/cuentos-cabrera.webp',match:/cuentoscabrera|cabrera.*cuentos/},
   {archivo:'img/libros/pinson-toda-la-vida.webp',match:/todalavidaesahora|emilianopinson/},
@@ -225,7 +227,8 @@ function normalizarLibro(fila, indice){
   const campos=Object.entries(fila)
     .map(([nombre,valor])=>({nombre:String(nombre).trim(),valor:String(valor??'').trim()}))
     .filter(campo=>campo.nombre && campo.valor);
-  return {titulo,autor,precio,estado,imagen,campos,indice,filaOriginal:fila};
+  const pajar=normalizarClave(campos.map(campo=>`${campo.nombre} ${campo.valor}`).join(' '));
+  return {titulo,autor,precio,estado,imagen,campos,indice,pajar,filaOriginal:fila};
 }
 
 function mezclar(lista){
@@ -234,7 +237,7 @@ function mezclar(lista){
   return copia;
 }
 
-
+// Verifica que la imagen exista de verdad antes de usarla.
 function validarPortadas(lista){
   return Promise.all(lista.map(libro=>new Promise(resolve=>{
     const url=obtenerPortada(libro);
@@ -246,9 +249,18 @@ function validarPortadas(lista){
   }))).then(resultados=>resultados.filter(Boolean));
 }
 
+// Elige 5 destacados con portada verificada, probando de a 6 (no las verifica todas).
+async function elegirDestacados(){
+  const candidatos=mezclar(libros.filter(libro=>obtenerPortada(libro)));
+  const elegidos=[];
+  for(let i=0;i<candidatos.length && elegidos.length<5;i+=6){
+    elegidos.push(...await validarPortadas(candidatos.slice(i,i+6)));
+  }
+  return elegidos.slice(0,5);
+}
+
 function actualizarFiltroPrecios(){
   const seleccionActual=filtro.value;
-  // Los filtros se construyen con TODO el inventario, no solo con los libros que tienen portada.
   const precios=[...new Set(libros.map(libro=>libro.precio).filter(precio=>precio!==null))].sort((a,b)=>a-b);
   filtro.innerHTML='<option value="todos">TODOS LOS PRECIOS</option>'+precios.map(precio=>`<option value="${precio}">${escapar(pesos(precio))}</option>`).join('');
   if(precios.includes(Number(seleccionActual))) filtro.value=seleccionActual;
@@ -256,7 +268,7 @@ function actualizarFiltroPrecios(){
 
 function actualizarPreciosLocales(){
   const activo=localStorage.getItem(LOCAL_KEY)==='true';
-  document.querySelectorAll('.books-catalog #resultados .card[data-precio]').forEach(card=>{
+  document.querySelectorAll('.lv-catalog #resultados .card[data-precio]').forEach(card=>{
     const slot=card.querySelector('.beneficio-local-slot');
     if(!slot) return;
     if(!activo){slot.innerHTML='';return;}
@@ -271,31 +283,31 @@ function actualizarPreciosLocales(){
 document.addEventListener('leviatan:local-change',actualizarPreciosLocales);
 
 function renderizar(){
-  const consulta=normalizarClave(buscar.value.trim());
+  if(!libros.length) return;
+  // Búsqueda por palabras sueltas: "carver catedral" encuentra el libro aunque estén en columnas distintas.
+  const tokens=buscar.value.trim().split(/\s+/).map(normalizarClave).filter(Boolean);
   const filtroPrecio=filtro.value;
+  const hayFiltro=tokens.length>0 || filtroPrecio!=='todos';
   let lista;
-  if(!consulta && filtroPrecio==='todos'){
-    // La portada se exige únicamente para los cinco destacados de la vista inicial.
+  if(!hayFiltro){
     lista=seleccionInicial;
   }else{
-    // La búsqueda y los filtros recorren todas las filas de Google Sheets, tengan portada o no.
     lista=libros.filter(libro=>{
-      const busqueda=normalizarClave(libro.campos.map(campo=>`${campo.nombre} ${campo.valor}`).join(' '));
-      const coincide=!consulta || busqueda.includes(consulta);
+      const coincide=tokens.every(token=>libro.pajar.includes(token));
       const precioOK=filtroPrecio==='todos' || (libro.precio!==null && Number(filtroPrecio)===libro.precio);
       return coincide && precioOK;
     });
   }
-  total.textContent=consulta || filtroPrecio!=='todos'
+  total.textContent=hayFiltro
     ? `${lista.length} ${lista.length===1?'LIBRO ENCONTRADO':'LIBROS ENCONTRADOS'}`
     : '5 LIBROS DESTACADOS · SELECCIÓN ALEATORIA';
-  if(!lista.length){grid.innerHTML='<div class="sin-resultados">No se encontraron libros para esa búsqueda.</div>';return;}
+  if(!lista.length){grid.innerHTML='<div class="sin-resultados">No se encontraron libros para esa búsqueda. Probá con otra palabra o escribinos por WhatsApp.</div>';return;}
   grid.innerHTML=lista.map(libro=>{
     const titulo=escapar(libro.titulo);
     const autor=escapar(libro.autor||'Autor no indicado');
     const clave=claveLibro(libro);
     const precioAtributo=libro.precio===null?'':String(libro.precio);
-    const precioTexto=libro.precio===null?'CONSULTAR PRECIO':pesos(libro.precio);
+    const precioTexto=libro.precio===null?'PRECIO A CONSULTAR':pesos(libro.precio);
     const precioMensaje=libro.precio===null?'Precio a confirmar':pesos(libro.precio);
     const mensaje=encodeURIComponent(`Hola! Quisiera consultar por este libro: ${libro.titulo}${libro.autor?' — '+libro.autor:''}\n${precioMensaje}. ¿Está disponible?`);
     const portadaOriginal=libro.portada || obtenerPortada(libro);
@@ -305,7 +317,7 @@ function renderizar(){
     const estado=libro.estado||'';
     const visualPortada=portadaOriginal
       ? `<div class="book-cover book-cover--image" role="img" aria-label="Portada de ${titulo}"><img class="book-cover__image" src="${portada}" alt="Portada de ${titulo}" loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('image-error')"><span class="book-cover__image-fallback">PORTADA NO DISPONIBLE</span></div>`
-      : `<div class="book-cover book-cover--generated" role="img" aria-label="Ficha tipográfica de catálogo, sin portada original: ${titulo}"><span class="book-cover__mark">LEVIATÁN / SIN PORTADA</span><strong class="book-cover__title">${titulo}</strong><span class="book-cover__author">${autor}</span><span class="book-cover__notice">FICHA DE CATÁLOGO · NO ES LA TAPA ORIGINAL</span></div>`;
+      : `<div class="book-cover" role="img" aria-label="Ficha tipográfica de catálogo, sin portada original: ${titulo}"><span class="book-cover__mark">LEVIATÁN / SIN PORTADA</span><strong class="book-cover__title">${titulo}</strong><span class="book-cover__author">${autor}</span><span class="book-cover__notice">FICHA DE CATÁLOGO · NO ES LA TAPA ORIGINAL</span></div>`;
     return `<article class="card" data-card="${escapar(clave)}" data-precio="${precioAtributo}">
       ${visualPortada}
       <div class="card-body">
@@ -314,57 +326,54 @@ function renderizar(){
         <div class="precio-slot"><span class="precio ${sinPrecio?'precio-consultar':''}">${precioTexto}</span></div>
         <div class="beneficio-local-slot" data-local-precio="${escapar(clave)}"></div>
         <div class="book-data">${datos}</div>
-        <button type="button" class="btn-agregar-catalogo" data-agregar="${escapar(clave)}" data-tipo="LIBRO" data-titulo="${titulo}" data-autor="${autor==='Autor no indicado'?'':autor}" data-precio="${precioAtributo}" data-estado="${escapar(estado)}" ${sinPrecio?'disabled title="Precio pendiente de confirmar"':''}>${sinPrecio?'PRECIO A CONFIRMAR':'AGREGAR A LA COMANDA'}</button>
+        <button type="button" class="btn-agregar-catalogo" data-agregar="${escapar(clave)}" data-tipo="LIBRO" data-titulo="${titulo}" data-autor="${autor==='Autor no indicado'?'':autor}" data-precio="${precioAtributo}" data-estado="${escapar(estado)}">AGREGAR A LA COMANDA</button>
         <a class="btn-whatsapp" href="https://wa.me/${WHATSAPP_NUMERO}?text=${mensaje}" target="_blank" rel="noopener noreferrer">CONSULTAR POR WHATSAPP</a>
       </div>
     </article>`;
   }).join('');
   actualizarPreciosLocales();
+  document.dispatchEvent(new Event('leviatan:catalogo-renderizado'));
 }
 
 function cargarCatalogo(){
   if(!window.Papa){grid.innerHTML='<div class="books-error">No se pudo iniciar el lector de la planilla. Recargá la página.</div>';return;}
-  total.textContent='CARGANDO CATÁLOGO DESDE GOOGLE SHEETS';
+  total.textContent='CARGANDO CATÁLOGO';
   grid.innerHTML='<div class="books-loading">LEYENDO LA BIBLIOTECA DE LEVIATÁN…</div>';
   Papa.parse(URL_LIBROS,{
     download:true,
     header:true,
     skipEmptyLines:true,
     transformHeader:header=>String(header||'').trim(),
-    complete:resultado=>{
+    complete:async resultado=>{
       const filas=(resultado.data||[]).filter(fila=>fila && Object.values(fila).some(valor=>String(valor??'').trim()));
       if(!filas.length){grid.innerHTML='<div class="books-error">La pestaña de libros no devolvió registros. Revisá que esté publicada para la web.</div>';total.textContent='CATÁLOGO NO DISPONIBLE';return;}
       detectarColumnas(Object.keys(filas[0]));
       if(!columnasLibro.titulo){
-        grid.innerHTML='<div class="books-error">No pude identificar la columna del título en la pestaña de libros. Los encabezados originales se conservaron, pero hace falta ajustar el nombre del campo.</div>';
+        grid.innerHTML='<div class="books-error">No pude identificar la columna del título en la pestaña de libros. Hace falta ajustar el nombre del campo.</div>';
         total.textContent='REVISAR ENCABEZADO DE TÍTULO';
         console.error('Columnas recibidas en la hoja de libros:',Object.keys(filas[0]));
         return;
       }
       libros=filas.map(normalizarLibro).filter(Boolean);
-      validarPortadas(libros).then(conPortada=>{
-        librosConPortada=conPortada;
-        seleccionInicial=mezclar(librosConPortada).slice(0,5);
-        actualizarFiltroPrecios();
-        console.log('Libros leídos desde Google Sheets:',libros.length);
-        console.log('Libros con portada verificada:',librosConPortada.length);
-        console.log('Libros sin portada visible en búsqueda:',libros.length-librosConPortada.length);
-        console.log('Columnas originales:',Object.keys(filas[0]));
-        renderizar();
-      });
+      actualizarFiltroPrecios();
+      seleccionInicial=await elegirDestacados();
+      console.log('Libros leídos desde Google Sheets:',libros.length);
+      renderizar();
     },
     error:error=>{
       console.error('No se pudo cargar la pestaña de libros:',error);
-      grid.innerHTML='<div class="books-error">No se pudo leer la planilla de Google Sheets. Revisá la publicación CSV y volvé a cargar la página.</div>';
+      grid.innerHTML='<div class="books-error">No se pudo leer la planilla de Google Sheets. Volvé a cargar la página.</div>';
       total.textContent='ERROR AL CARGAR EL CATÁLOGO';
     }
   });
 }
 
-buscar.addEventListener('input',renderizar);
+let temporizador;
+buscar.addEventListener('input',()=>{clearTimeout(temporizador);temporizador=setTimeout(renderizar,200);});
 filtro.addEventListener('change',renderizar);
 cargarCatalogo();
 </script>
+<script src="js/site.js"></script>
 <script src="js/carrito.js"></script>
 </body>
 </html>
