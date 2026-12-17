@@ -8,6 +8,7 @@
  let pedido=[];try{pedido=JSON.parse(localStorage.getItem(CLAVE)||"[]");}catch{pedido=[];}
  if(!Array.isArray(pedido))pedido=[];
  const guardar=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(pedido));}catch{}};
+ let ultimo=null,tAviso;
  const plata=n=>new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}).format(Number(n)||0);
  const precioTxt=p=>Number(p.precio)>0?plata(p.precio):"A consultar";
  const esc=t=>String(t??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -72,7 +73,18 @@
   #leviatan-local-benefit{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px;padding:14px 18px;border:1px solid rgba(121,220,231,.45);background:rgba(121,220,231,.06);color:#dfe8e6;font:600 .95rem 'Exo 2',sans-serif;cursor:pointer}
   #leviatan-local-benefit input{accent-color:#79dce7;width:20px;height:20px;flex:none}
   #leviatan-local-benefit strong{color:#79dce7;font:700 1rem 'Rajdhani',sans-serif;letter-spacing:.14em}
-  #leviatan-local-benefit small{color:#9fb0b2;font:.85rem 'Exo 2',sans-serif}`;
+  #leviatan-local-benefit small{color:#9fb0b2;font:.85rem 'Exo 2',sans-serif}
+  #leviatan-cart-drawer{transition:transform .42s cubic-bezier(.2,.8,.2,1)}
+  #leviatan-cart-shade{transition:opacity .3s}
+  .ld-added{display:none;align-items:center;gap:10px;margin:14px 0 0;padding:11px 14px;border:1px solid rgba(121,220,231,.6);background:#0f2a30;color:#e9f7f7;font:700 .9rem 'Rajdhani',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+  .ld-added.show{display:flex;animation:ld-banner .45s cubic-bezier(.2,.9,.3,1.2)}
+  .ld-added b{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#79dce7;color:#02181c;font-size:.95rem}
+  @keyframes ld-banner{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  .ld-line--nuevo{animation:ld-nuevo 1.6s ease-out}
+  @keyframes ld-nuevo{0%{opacity:0;transform:translateX(34px);background:rgba(121,220,231,.3)}25%{opacity:1;transform:none}100%{background:rgba(121,220,231,0)}}
+  #leviatan-cart-continue{display:block;width:100%;margin:10px 0 0;padding:13px 12px;border:1px solid rgba(121,220,231,.45);background:transparent;color:#e9f7f7;font:700 .85rem 'Rajdhani',sans-serif;letter-spacing:.14em;cursor:pointer;box-sizing:border-box}
+  #leviatan-cart-continue:hover{border-color:#79dce7}
+  @media(prefers-reduced-motion:reduce){#leviatan-cart-drawer{transition:none}.ld-line--nuevo,.ld-added.show{animation:none}}`;
   document.head.appendChild(s);document.head.appendChild(extra);
 
   const pagina=document.body.dataset.catalogo;
@@ -84,22 +96,33 @@
    const check=local.querySelector("input");check.checked=esLocal();
    check.addEventListener("change",()=>{localStorage.setItem(LOCAL,String(check.checked));document.dispatchEvent(new Event("leviatan:local-change"));});
   }
-  document.body.insertAdjacentHTML("beforeend",`<div id="leviatan-cart-dock"><button id="leviatan-cart-open" type="button">MI PEDIDO <span id="leviatan-cart-count">0</span></button></div><div id="leviatan-cart-shade"></div><aside id="leviatan-cart-drawer" role="dialog" aria-modal="true" aria-label="Tu pedido"><div class="ld-head"><h2>TU PEDIDO</h2><button id="leviatan-cart-close" type="button">CERRAR ×</button></div><div class="ld-kicker" id="leviatan-cart-subtitle"></div><div id="leviatan-cart-items"></div><div id="leviatan-cart-breakdown" class="ld-breakdown"></div><div class="ld-bottom"><div class="ld-total"><span>TOTAL DEL PEDIDO</span><strong id="leviatan-cart-total">$ 0</strong></div><a id="leviatan-cart-send" class="disabled" href="#" target="_blank" rel="noopener">ENVIAR POR WHATSAPP ↗</a><button id="leviatan-cart-clear" type="button">VACIAR PEDIDO</button></div></aside>`);
-  document.getElementById("leviatan-cart-open").onclick=abrir;
+  document.body.insertAdjacentHTML("beforeend",`<div id="leviatan-cart-dock"><button id="leviatan-cart-open" type="button">MI PEDIDO <span id="leviatan-cart-count">0</span></button></div><div id="leviatan-cart-shade"></div><aside id="leviatan-cart-drawer" role="dialog" aria-modal="true" aria-label="Tu pedido"><div class="ld-head"><h2>TU PEDIDO</h2><button id="leviatan-cart-close" type="button">CERRAR ×</button></div><div class="ld-added" id="leviatan-cart-added" role="status" aria-live="polite"><b aria-hidden="true">✓</b><span>Agregado a tu pedido</span></div><div class="ld-kicker" id="leviatan-cart-subtitle"></div><div id="leviatan-cart-items"></div><div id="leviatan-cart-breakdown" class="ld-breakdown"></div><div class="ld-bottom"><div class="ld-total"><span>TOTAL DEL PEDIDO</span><strong id="leviatan-cart-total">$ 0</strong></div><a id="leviatan-cart-send" class="disabled" href="#" target="_blank" rel="noopener">ENVIAR POR WHATSAPP</a><button id="leviatan-cart-continue" type="button">SEGUIR COMPRANDO</button><button id="leviatan-cart-clear" type="button">VACIAR PEDIDO</button></div></aside>`);
+  document.getElementById("leviatan-cart-open").onclick=()=>abrir();
   document.getElementById("leviatan-cart-close").onclick=cerrar;
+  document.getElementById("leviatan-cart-continue").onclick=cerrar;
   document.getElementById("leviatan-cart-shade").onclick=cerrar;
   document.getElementById("leviatan-cart-clear").onclick=()=>{pedido=[];guardar();pintar();};
   document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrar();});
   document.querySelectorAll('a[href="#comanda"],a[href$="index.html#comanda"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();abrir();}));
  }
- function abrir(){document.getElementById("leviatan-cart-shade")?.classList.add("open");document.getElementById("leviatan-cart-drawer")?.classList.add("open");document.body.style.overflow="hidden";}
+ function abrir(opts){
+  document.getElementById("leviatan-cart-shade")?.classList.add("open");
+  document.getElementById("leviatan-cart-drawer")?.classList.add("open");
+  document.body.style.overflow="hidden";
+  if(opts&&opts.nuevo){
+   const b=document.getElementById("leviatan-cart-added");
+   if(b){b.classList.remove("show");void b.offsetWidth;b.classList.add("show");clearTimeout(tAviso);tAviso=setTimeout(()=>b.classList.remove("show"),2600);}
+   document.querySelector(".ld-line--nuevo")?.scrollIntoView({block:"nearest",behavior:"smooth"});
+  }
+  setTimeout(()=>document.getElementById("leviatan-cart-continue")?.focus({preventScroll:true}),60);
+ }
  function cerrar(){document.getElementById("leviatan-cart-shade")?.classList.remove("open");document.getElementById("leviatan-cart-drawer")?.classList.remove("open");document.body.style.overflow="";}
 
  function pintar(){
   const count=document.getElementById("leviatan-cart-count"),sub=document.getElementById("leviatan-cart-subtitle"),items=document.getElementById("leviatan-cart-items"),br=document.getElementById("leviatan-cart-breakdown"),tot=document.getElementById("leviatan-cart-total"),send=document.getElementById("leviatan-cart-send");
   if(count)count.textContent=pedido.length;
   if(sub)sub.textContent=`${pedido.length} ${pedido.length===1?"ÍTEM":"ÍTEMS"} EN COMANDA`;
-  if(items)items.innerHTML=pedido.length?pedido.map(p=>`<div class="ld-line"><div class="ld-name">${esc(nombre(p))}${p.editorial?"<br>"+esc(p.editorial):""}</div><div class="ld-price">${precioTxt(p)}</div><button class="ld-remove" data-quitar="${esc(p.clave)}">QUITAR DE LA COMANDA ×</button></div>`).join(""):'<div class="ld-empty">Todavía no agregaste productos.<br>Explorá el catálogo y sumá los que quieras consultar.</div>';
+  if(items)items.innerHTML=pedido.length?pedido.map(p=>`<div class="ld-line${p.clave===ultimo?" ld-line--nuevo":""}" data-clave="${esc(p.clave)}"><div class="ld-name">${esc(nombre(p))}${p.editorial?"<br>"+esc(p.editorial):""}</div><div class="ld-price">${precioTxt(p)}</div><button class="ld-remove" data-quitar="${esc(p.clave)}">QUITAR DE LA COMANDA ×</button></div>`).join(""):'<div class="ld-empty">Todavía no agregaste productos.<br>Explorá el catálogo y sumá los que quieras consultar.</div>';
   if(br)br.innerHTML=`<div>Subtotal <b>${plata(subtotal())}</b></div>${beneficioAplicado()?`<div class="discount">General Cabrera −15% <b>−${plata(descuento())}</b></div><div>Envío <b>GRATIS</b></div>`:""}${hayAConsultar()?'<div>Ítems a consultar <b>se cotizan por WhatsApp</b></div>':""}<div><b>TOTAL</b><b>${plata(total())}</b></div>`;
   if(tot)tot.textContent=plata(total());
   if(send){send.classList.toggle("disabled",!pedido.length);send.href=pedido.length?"https://wa.me/"+NUMERO+"?text="+encodeURIComponent(mensaje()):"#";}
@@ -113,7 +136,7 @@
    if(agotado(add.dataset.estado))return;
    if(!pedido.some(p=>p.clave===add.dataset.agregar)){
     pedido.push({clave:add.dataset.agregar,tipo:add.dataset.tipo||"CD",artista:add.dataset.artista||"",album:add.dataset.album||"",titulo:add.dataset.titulo||"",autor:add.dataset.autor||"",marca:add.dataset.marca||"",modelo:add.dataset.modelo||"",serie:add.dataset.serie||"",numero:add.dataset.numero||"",editorial:add.dataset.editorial||"",estado:add.dataset.estado||"",precio:Number(add.dataset.precio)||0});
-    guardar();pintar(); // el aviso y la animación los da js/site.js
+    ultimo=add.dataset.agregar;guardar();pintar();abrir({nuevo:true});setTimeout(()=>{ultimo=null;},2500);
    }else abrir();
   }
   const rm=e.target.closest("[data-quitar]");if(rm)quitar(rm.dataset.quitar);
