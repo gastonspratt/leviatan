@@ -201,63 +201,45 @@
   }
   iniciarPromo();
 
-  /* ---------- Animación al agregar al pedido ---------- */
-  function buscarCarrito() {
-    return document.getElementById('leviatan-cart-open') || document.querySelector('[data-cart-target]');
-  }
-
-  function volar(card, boton, destino) {
-    var img = card && card.querySelector('img');
-    var o = (img || boton).getBoundingClientRect();
-    var d = destino ? destino.getBoundingClientRect()
-      : { left: innerWidth - 70, top: innerHeight - 70, width: 48, height: 48 };
-    var tam = Math.max(44, Math.min(88, o.width));
-    var ox = o.left + o.width / 2, oy = o.top + o.height / 2;
-    var dx = d.left + d.width / 2 - ox, dy = d.top + d.height / 2 - oy;
-
-    var g = document.createElement('div');
-    g.className = 'lv-fly';
-    g.style.width = g.style.height = tam + 'px';
-    g.style.left = (ox - tam / 2) + 'px';
-    g.style.top = (oy - tam / 2) + 'px';
-    var src = img && (img.currentSrc || img.src);
-    if (src && src.indexOf('data:') !== 0) g.style.backgroundImage = 'url("' + src.replace(/"/g, '%22') + '")';
-    document.body.appendChild(g);
-
-    var anim = g.animate([
-      { transform: 'translate(0,0) scale(1)', opacity: 1 },
-      { transform: 'translate(' + dx * 0.45 + 'px,' + (dy * 0.45 - 90) + 'px) scale(.85)', opacity: 1, offset: 0.45 },
-      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.18)', opacity: .5 }
-    ], { duration: 800, easing: 'cubic-bezier(.45,.05,.3,1)' });
-    anim.onfinish = function () {
-      g.remove();
-      if (destino && destino.animate) {
-        destino.animate([
-          { transform: 'scale(1)', filter: 'none' },
-          { transform: 'scale(1.22)', filter: 'drop-shadow(0 0 14px rgba(121,220,231,.9))' },
-          { transform: 'scale(1)', filter: 'none' }
-        ], { duration: 520, easing: 'ease-out' });
-      }
-    };
-  }
-
+  /* ---------- Destello en la tarjeta al agregar ---------- */
+  // El panel del pedido que se despliega lo maneja js/carrito.js.
   document.addEventListener('click', function (e) {
     var btn = e.target.closest && e.target.closest('.btn-agregar-catalogo, .btn-agregar');
     if (!btn || btn.disabled) return;
-
-    var card = btn.closest('.card, .mini');
-    var nombreEl = card && card.querySelector('.mini__album, p strong');
-    var nombre = nombreEl ? nombreEl.textContent.trim().slice(0, 42) : '';
-
-    mostrarToast(nombre ? '“' + nombre + '” agregado a tu pedido' : 'Agregado a tu pedido', true);
     try { if (navigator.vibrate) navigator.vibrate(25); } catch (er) {}
-
+    var card = btn.closest('.card, .mini');
     if (card) {
       card.classList.remove('lv-card-added');
       void card.offsetWidth;
       card.classList.add('lv-card-added');
       setTimeout(function () { card.classList.remove('lv-card-added'); }, 1000);
     }
-    if (!reducirMovimiento && btn.animate) volar(card, btn, buscarCarrito());
   }, true);
+
+  /* ---------- Sin flechas ---------- */
+  // Red de seguridad: si algún script (p. ej. agenda.js) agrega una flecha al texto, se quita.
+  var RE_FLECHA_TEST = /[\u2190-\u21FF\u2794-\u27BF\u27F0-\u27FF\u2900-\u297F]/;
+  var RE_FLECHA = /\s*[\u2190-\u21FF\u2794-\u27BF\u27F0-\u27FF\u2900-\u297F]+/g;
+  function limpiarFlechas(raiz) {
+    if (!raiz || !document.createTreeWalker) return;
+    var base = raiz.nodeType === 3 ? raiz.parentNode : raiz;
+    if (!base) return;
+    var w = document.createTreeWalker(base, NodeFilter.SHOW_TEXT, null);
+    var pendientes = [], n;
+    while ((n = w.nextNode())) {
+      var tag = n.parentNode && n.parentNode.nodeName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA') continue;
+      if (RE_FLECHA_TEST.test(n.nodeValue)) pendientes.push(n);
+    }
+    pendientes.forEach(function (t) { t.nodeValue = t.nodeValue.replace(RE_FLECHA, ''); });
+  }
+  limpiarFlechas(document.body);
+  if (window.MutationObserver) {
+    var programado = false;
+    new MutationObserver(function () {
+      if (programado) return;
+      programado = true;
+      requestAnimationFrame(function () { programado = false; limpiarFlechas(document.body); });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
 })();
